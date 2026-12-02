@@ -1,0 +1,388 @@
+{
+  "model": "Contact",
+  "graph_type": "microsoft.graph.contact",
+  "fields": [
+    {
+      "name": "display_name",
+      "graph": "displayName",
+      "type": "text",
+      "filter_path": "displayName",
+      "sortable": true,
+      "read_only": false,
+      "order_floor": "''"
+    },
+    {
+      "name": "given_name",
+      "graph": "givenName",
+      "type": "text",
+      "filter_path": "givenName",
+      "sortable": true,
+      "read_only": false
+    },
+    {
+      "name": "middle_name",
+      "graph": "middleName",
+      "type": "text",
+      "filter_path": "middleName",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "surname",
+      "graph": "surname",
+      "type": "text",
+      "filter_path": "surname",
+      "sortable": true,
+      "read_only": false
+    },
+    {
+      "name": "nickname",
+      "graph": "nickName",
+      "type": "text",
+      "filter_path": "nickName",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "initials",
+      "graph": "initials",
+      "type": "text",
+      "filter_path": "initials",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "generation",
+      "graph": "generation",
+      "type": "text",
+      "filter_path": "generation",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "file_as",
+      "graph": "fileAs",
+      "type": "text",
+      "filter_path": "fileAs",
+      "sortable": true,
+      "read_only": false
+    },
+    {
+      "name": "company_name",
+      "graph": "companyName",
+      "type": "text",
+      "filter_path": "companyName",
+      "sortable": true,
+      "read_only": false
+    },
+    {
+      "name": "department",
+      "graph": "department",
+      "type": "text",
+      "filter_path": "department",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "job_title",
+      "graph": "jobTitle",
+      "type": "text",
+      "filter_path": "jobTitle",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "office",
+      "graph": "officeLocation",
+      "type": "text",
+      "filter_path": "officeLocation",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "profession",
+      "graph": "profession",
+      "type": "text",
+      "filter_path": "profession",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "manager",
+      "graph": "manager",
+      "type": "text",
+      "filter_path": "manager",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "assistant_name",
+      "graph": "assistantName",
+      "type": "text",
+      "filter_path": "assistantName",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "spouse_name",
+      "graph": "spouseName",
+      "type": "text",
+      "filter_path": "spouseName",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "business_homepage",
+      "graph": "businessHomePage",
+      "type": "text",
+      "filter_path": "businessHomePage",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "children",
+      "graph": "children",
+      "type": "strings",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "birthday",
+      "graph": "birthday",
+      "type": "contact_date",
+      "filter_path": "birthday",
+      "sortable": true,
+      "read_only": false
+    },
+    {
+      "name": "email_addresses",
+      "graph": "emailAddresses",
+      "type": "email_addresses",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "im_addresses",
+      "graph": "imAddresses",
+      "type": "im_addresses",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "phone_numbers",
+      "graph": "businessPhones",
+      "type": "phone_numbers",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "physical_addresses",
+      "graph": "businessAddress",
+      "type": "physical_addresses",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "complete_name",
+      "graph": "title",
+      "type": "complete_name",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": true
+    },
+    {
+      "name": "body",
+      "graph": "personalNotes",
+      "type": "contact_body",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "categories",
+      "graph": "categories",
+      "type": "strings",
+      "filter_path": "categories",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "datetime_created",
+      "graph": "createdDateTime",
+      "type": "datetime",
+      "filter_path": "createdDateTime",
+      "sortable": true,
+      "read_only": true,
+      "order_floor": "1601-01-01T00:00:00Z"
+    },
+    {
+      "name": "last_modified_time",
+      "graph": "lastModifiedDateTime",
+      "type": "datetime",
+      "filter_path": "lastModifiedDateTime",
+      "sortable": true,
+      "read_only": true,
+      "order_floor": "1601-01-01T00:00:00Z"
+    },
+    {
+      "name": "parent_folder_id",
+      "graph": "parentFolderId",
+      "type": "parent_folder_id",
+      "filter_path": "parentFolderId",
+      "sortable": false,
+      "read_only": true
+    }
+  ],
+  "unsupported": [
+    {
+      "name": "subject",
+      "reason": "Graph's contact has no subject: Exchange makes one from the name and company (EWS reads 'Ada M Lovelace - Analytical Engines', checked on a tenant 14.11.2026).",
+      "replacement": "display_name"
+    },
+    {
+      "name": "phonetic_full_name",
+      "reason": "EWS's phonetic names are not Graph's yomi names: EWS reads None for a contact with yomiGivenName and yomiSurname set (checked on a tenant 14.11.2026).",
+      "replacement": "complete_name.yomi_first_name and complete_name.yomi_last_name"
+    },
+    {
+      "name": "phonetic_first_name",
+      "reason": "EWS's phonetic names are not Graph's yomi names (checked on a tenant 14.11.2026).",
+      "replacement": "complete_name.yomi_first_name"
+    },
+    {
+      "name": "phonetic_last_name",
+      "reason": "EWS's phonetic names are not Graph's yomi names (checked on a tenant 14.11.2026).",
+      "replacement": "complete_name.yomi_last_name"
+    },
+    {
+      "name": "notes",
+      "reason": "EWS's contacts:Notes stays empty for a contact with notes; the notes are the contact's body (Graph's personalNotes).",
+      "replacement": "body"
+    },
+    {
+      "name": "has_picture",
+      "reason": "Graph keeps the photo apart: GET /contacts/{id}/photo answers 404 when there is none.",
+      "replacement": "GET /users/{mailbox}/contacts/{id}/photo/$value"
+    },
+    {
+      "name": "photo",
+      "reason": "Graph keeps the photo apart, at /contacts/{id}/photo.",
+      "replacement": "GET /users/{mailbox}/contacts/{id}/photo/$value"
+    },
+    {
+      "name": "attachments",
+      "reason": "Graph's contacts have no attachments."
+    },
+    {
+      "name": "has_attachments",
+      "reason": "Graph's contacts have no attachments."
+    },
+    {
+      "name": "wedding_anniversary",
+      "reason": "Graph's contact has no such property."
+    },
+    {
+      "name": "mileage",
+      "reason": "Graph's contact has no such property."
+    },
+    {
+      "name": "companies",
+      "reason": "Graph's contact has no such property.",
+      "replacement": "company_name"
+    },
+    {
+      "name": "postal_address_index",
+      "reason": "Graph's contact has no such property."
+    },
+    {
+      "name": "file_as_mapping",
+      "reason": "Graph's contact has no such property.",
+      "replacement": "file_as"
+    },
+    {
+      "name": "contact_source",
+      "reason": "Graph's contact has no such property."
+    },
+    {
+      "name": "email_alias",
+      "reason": "EWS fills it for directory (GAL) contacts only; Graph's personal contacts have no such property."
+    },
+    {
+      "name": "directory_id",
+      "reason": "EWS fills it for directory (GAL) contacts only; Graph's personal contacts have no such property."
+    },
+    {
+      "name": "manager_mailbox",
+      "reason": "EWS fills it for directory (GAL) contacts only; Graph's personal contacts have no such property.",
+      "replacement": "manager (a name)"
+    },
+    {
+      "name": "direct_reports",
+      "reason": "EWS fills it for directory (GAL) contacts only; Graph's personal contacts have no such property."
+    },
+    {
+      "name": "user_smime_certificate",
+      "reason": "EWS fills it for directory (GAL) contacts only; Graph's personal contacts have no such property."
+    },
+    {
+      "name": "ms_exchange_certificate",
+      "reason": "EWS fills it for directory (GAL) contacts only; Graph's personal contacts have no such property."
+    },
+    {
+      "name": "importance",
+      "reason": "Graph's contact has no such property."
+    },
+    {
+      "name": "sensitivity",
+      "reason": "Graph's contact has no such property."
+    },
+    {
+      "name": "mime_content",
+      "reason": "Graph has no MIME for contacts; an attached contact's $value is a vCard."
+    },
+    {
+      "name": "item_class",
+      "reason": "Graph's contact has no such property."
+    },
+    {
+      "name": "size",
+      "reason": "Graph's contact has no such property."
+    },
+    {
+      "name": "datetime_received",
+      "reason": "Graph's contact has no such property.",
+      "replacement": "datetime_created"
+    },
+    {
+      "name": "datetime_sent",
+      "reason": "Graph's contact has no such property."
+    },
+    {
+      "name": "is_draft",
+      "reason": "Graph's contact has no such property."
+    },
+    {
+      "name": "conversation_id",
+      "reason": "Graph's contact has no such property."
+    },
+    {
+      "name": "text_body",
+      "reason": "The notes are plain text already.",
+      "replacement": "body"
+    },
+    {
+      "name": "unique_body",
+      "reason": "Graph's contact has no such property.",
+      "replacement": "body"
+    },
+    {
+      "name": "headers",
+      "reason": "Graph's contact has no such property."
+    }
+  ]
+}

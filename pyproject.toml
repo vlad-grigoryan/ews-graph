@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ewsgraph"
+dynamic = ["version"]  # from src/ewsgraph/__init__.py (__version__), one place to change
+description = "exchangelib-compatible API on Microsoft Graph"
+readme = "README.md"
+authors = [{ name = "SD Software LLC" }]
+license-files = ["LICENSE.md", "LICENSE-EXCEPTION.md", "NOTICE"]  # PolyForm Noncommercial 1.0.0 + permission
+requires-python = ">=3.10"
+keywords = ["exchangelib", "exchange online", "microsoft graph", "ews", "outlook", "email", "calendar"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: Other/Proprietary License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Communications :: Email",
+  "Topic :: Office/Business :: Groupware",
+]
+dependencies = [
+  "httpx>=0.27",
+  "msal>=1.28",
+  "tzlocal>=5.0",  # EWSTimeZone.localzone() on Windows and unusual Unix setups
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "jsonschema>=4.21", "ruff>=0.5", "cryptography>=42"]
+# Live runs against a tenant and the exchangelib comparison (tools/compare_ews)
+live = ["exchangelib>=5.6"]
+
+[project.urls]
+Homepage = "https://sdsoftware.io/"
+
+[project.scripts]
+ewsgraph = "ewsgraph.cli:main"
+
+[tool.hatch.version]
+path = "src/ewsgraph/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ewsgraph"]
+exclude = ["**/__pycache__"]
+
+# An explicit list: the project folder is not a git repository, so nothing else (.env.live with its
+# secrets, tools/tenant/out with a refresh token, .corpus) can slip into the source distribution.
+[tool.hatch.build.targets.sdist]
+only-include = ["src/ewsgraph", "spec", "README.md", "CHANGELOG.md", "LICENSE.md", "LICENSE-EXCEPTION.md", "NOTICE",
+                "pyproject.toml"]
+exclude = ["**/__pycache__"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"spec" = "ewsgraph/_spec"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -m 'not live'"
+markers = ["live: needs a real Microsoft 365 tenant (EWSGRAPH_LIVE=1, see src/ewsgraph/testing/live.py)"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

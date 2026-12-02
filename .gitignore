@@ -1,0 +1,20 @@
+.venv/
+.venv310/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+# Secrets for live tests and tenant setup: never commit
+.env.live
+*.pem
+*.pfx
+tools/tenant/out/
+# Corpus of public exchangelib code (tools/corpus/fetch.py): other people's code, never committed
+.corpus/
+
+# Internal notes: kept locally, not published
+PLAN.md
+RELEASING.md
+OWNERSHIP.md
+.idea/

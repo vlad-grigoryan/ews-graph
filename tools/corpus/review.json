@@ -1,0 +1,762 @@
+{
+  "*": {
+    "import:exchangelib.Credentials": {
+      "verdict": "other-path",
+      "why": "basic auth (username and password) branch for on-premises Exchange; the Exchange Online branch uses OAuth2Credentials"
+    },
+    "import:exchangelib.protocol.TLSClientAuth": {
+      "verdict": "other-path",
+      "why": "client certificate branch for on-premises Exchange"
+    },
+    "attribute:exchangelib.transport.AUTH_TYPE_MAP": {
+      "verdict": "other-path",
+      "why": "NTLM setup for on-premises Exchange"
+    },
+    "attribute:close": {
+      "verdict": "confirmed",
+      "why": "account.protocol.close(): ewsgraph's protocol has no close()"
+    },
+    "attribute:text_body": {
+      "verdict": "confirmed",
+      "why": "item.text_body: ewsgraph has no plain-text body yet (Graph gives it with Prefer: outlook.body-content-type=\"text\")"
+    },
+    "query:text_body": {
+      "verdict": "confirmed",
+      "why": "only() refuses the field, though some of them (attachments) are readable on the item"
+    },
+    "query:headers": {
+      "verdict": "confirmed",
+      "why": "only() refuses the field, though some of them (attachments) are readable on the item"
+    },
+    "query:attachments": {
+      "verdict": "confirmed",
+      "why": "only() refuses the field, though some of them (attachments) are readable on the item"
+    },
+    "attribute:exchangelib.Message.register": {
+      "verdict": "confirmed",
+      "why": "ExtendedProperty: planned for a later version (Graph's singleValueExtendedProperties)"
+    },
+    "attribute:exchangelib.items.Message.register": {
+      "verdict": "confirmed",
+      "why": "ExtendedProperty: planned for a later version (Graph's singleValueExtendedProperties)"
+    },
+    "attribute:exchangelib.CalendarItem.register": {
+      "verdict": "confirmed",
+      "why": "ExtendedProperty: planned for a later version (Graph's singleValueExtendedProperties)"
+    },
+    "import:exchangelib.ExtendedProperty": {
+      "verdict": "confirmed",
+      "why": "ExtendedProperty: planned for a later version (Graph's singleValueExtendedProperties)"
+    },
+    "attribute:export": {
+      "verdict": "confirmed",
+      "why": "Graph has no equivalent (export/upload of FastTransfer streams, public folders)"
+    },
+    "attribute:upload": {
+      "verdict": "confirmed",
+      "why": "Graph has no equivalent (export/upload of FastTransfer streams, public folders)"
+    },
+    "attribute:public_folders_root": {
+      "verdict": "confirmed",
+      "why": "Graph has no equivalent (export/upload of FastTransfer streams, public folders)"
+    },
+    "attribute:resolve_names": {
+      "verdict": "confirmed",
+      "why": "resolve_names: planned for a later version"
+    },
+    "attribute:get_roomlists": {
+      "verdict": "confirmed",
+      "why": "rooms: planned for a later version (Graph /places)"
+    },
+    "attribute:get_rooms": {
+      "verdict": "confirmed",
+      "why": "rooms: planned for a later version (Graph /places)"
+    },
+    "import:exchangelib.queryset.Q": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.queryset.QuerySet": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.properties.Mailbox": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.properties.Body": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.properties.HTMLBody": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.properties.ConversationId": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.properties.DistinguishedFolderId": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.credentials.OAuth2AuthorizationCodeCredentials": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.folders.SingleFolderQuerySet": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.folders.Messages": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.winzone.MS_TIMEZONE_TO_IANA_MAP": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.protocol.Protocol": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.errors.AutoDiscoverFailed": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    },
+    "import:exchangelib.errors.ErrorNonExistentMailbox": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    },
+    "import:exchangelib.errors.ErrorMailboxMoveInProgress": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    },
+    "import:exchangelib.errors.ErrorMailboxStoreUnavailable": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    },
+    "import:exchangelib.errors.ErrorExceededConnectionCount": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    },
+    "import:exchangelib.errors.ErrorNameResolutionNoResults": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    },
+    "attribute:uid": {
+      "verdict": "confirmed",
+      "why": "CalendarItem.uid: not read yet (Graph: iCalUId)"
+    },
+    "attribute:sensitivity": {
+      "verdict": "confirmed",
+      "why": "CalendarItem.sensitivity: not read yet (Graph: event sensitivity)"
+    },
+    "attribute:resources": {
+      "verdict": "confirmed",
+      "why": "CalendarItem.resources: not read yet (Graph: attendees of type resource)"
+    },
+    "attribute:effective_rights": {
+      "verdict": "confirmed",
+      "why": "Folder.effective_rights: Graph has no equivalent"
+    },
+    "attribute:find_folders": {
+      "verdict": "confirmed",
+      "why": "FolderCollection.find_folders(): not in ewsgraph (use walk()/children)"
+    },
+    "attribute:received_by": {
+      "verdict": "confirmed",
+      "why": "Message.received_by: not read yet"
+    },
+    "attribute:headers": {
+      "verdict": "confirmed",
+      "why": "item.headers: not read yet (Graph: internetMessageHeaders)"
+    },
+    "query:global_object_id": {
+      "verdict": "false",
+      "why": "an event's PidLidGlobalObjectId filters through Graph's iCalUId (checked on 16 events, 15.11.2026)"
+    }
+  },
+  "andylu1988/UniversalEmailCleaner": {
+    "import:exchangelib.properties.FieldPath": {
+      "verdict": "confirmed",
+      "why": "module-level import inside the try that enables Exchange: its failure turns Exchange off"
+    },
+    "import:exchangelib.fields.ExtendedPropertyField": {
+      "verdict": "confirmed",
+      "why": "same try block as FieldPath"
+    },
+    "import:exchangelib.items.DeleteType": {
+      "verdict": "false",
+      "why": "guarded: except Exception sets DeleteType = None"
+    },
+    "import:exchangelib.DeleteType": {
+      "verdict": "false",
+      "why": "guarded: falls back to 'HardDelete'"
+    },
+    "import:exchangelib.credentials.OAuth2AuthorizationCodeCredentials": {
+      "verdict": "false",
+      "why": "guarded: except ImportError falls back to OAuth2Credentials"
+    },
+    "attribute:get_children": {
+      "verdict": "false",
+      "why": "tkinter Treeview.get_children()"
+    },
+    "attribute:headers": {
+      "verdict": "false",
+      "why": "requests' response.headers, not an item's"
+    }
+  },
+  "aws-samples/sample-smart-email-solution": {
+    "attribute:archive_msg_folder_root": {
+      "verdict": "false",
+      "why": "behind hasattr(): skipped, as for a mailbox without an archive"
+    },
+    "import:exchangelib.util": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "attribute:exchangelib.util": {
+      "verdict": "confirmed",
+      "why": "exchangelib.util.DEFAULT_TIMEZONE = ...: the module is missing"
+    }
+  },
+  "azizmazrou/ews-mcp": {
+    "import:exchangelib.errors.ErrorNameResolutionMultipleResults": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    },
+    "attribute:in_reply_to": {
+      "verdict": "confirmed",
+      "why": "message.in_reply_to = ... is not sent (reply threading lost)"
+    },
+    "attribute:references": {
+      "verdict": "confirmed",
+      "why": "message.references = ... is not sent (reply threading lost)"
+    },
+    "query:sender__email_address": {
+      "verdict": "false",
+      "why": "exchangelib refuses it too (InvalidField): the code path fails on both"
+    },
+    "attribute:resolve": {
+      "verdict": "false",
+      "why": "pathlib.Path.resolve(), not exchangelib's"
+    },
+    "attribute:tasks": {
+      "verdict": "confirmed",
+      "why": "Tasks: Graph has To Do instead; not in ewsgraph"
+    },
+    "import:exchangelib.Task": {
+      "verdict": "confirmed",
+      "why": "Tasks: Graph has To Do instead; not in ewsgraph"
+    },
+    "attribute:reminder_due_by": {
+      "verdict": "confirmed",
+      "why": "on a Task"
+    }
+  },
+  "baszoetekouw/SurfChange": {
+    "attribute:is_online_meeting": {
+      "verdict": "confirmed",
+      "why": "CalendarItem.is_online_meeting: not read yet (Graph: isOnlineMeeting)"
+    },
+    "attribute:delegates": {
+      "verdict": "other-path",
+      "why": "test.py, a scratch script, not the app"
+    },
+    "attribute:register": {
+      "verdict": "false",
+      "why": "atexit.register / a decorator, not exchangelib's"
+    }
+  },
+  "bohemtucsok/homeassistant-exchange-calendar": {
+    "attribute:exchangelib.winzone.MS_TIMEZONE_TO_IANA_MAP.setdefault": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "attribute:exchangelib.winzone.MS_TIMEZONE_TO_IANA_MAP.get": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "attribute:exchangelib.protocol.Protocol.USERAGENT": {
+      "verdict": "other-path",
+      "why": "only in the client-certificate (CBA) branch, for on-premises Exchange"
+    },
+    "attribute:exchangelib.protocol.Protocol._protocol_cache_lock": {
+      "verdict": "other-path",
+      "why": "only in the client-certificate (CBA) branch, for on-premises Exchange"
+    },
+    "attribute:exchangelib.protocol.Protocol._protocol_cache": {
+      "verdict": "other-path",
+      "why": "only in the client-certificate (CBA) branch, for on-premises Exchange"
+    },
+    "attribute:headers": {
+      "verdict": "false",
+      "why": "requests' response.headers, not an item's"
+    }
+  },
+  "Checkmk/checkmk": {
+    "attribute:resolve": {
+      "verdict": "confirmed",
+      "why": "folder.glob(name).resolve(): ewsgraph's FolderCollection has no resolve()"
+    },
+    "attribute:duration": {
+      "verdict": "false",
+      "why": "params.duration, a check parameter"
+    }
+  },
+  "demisto/content": {
+    "import:exchangelib.credentials.BaseCredentials": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.errors.ErrorInternalServerTransientError": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    },
+    "import:exchangelib.errors.ErrorInvalidIdMalformed": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    },
+    "import:exchangelib.errors.ErrorIrresolvableConflict": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    },
+    "import:exchangelib.errors.MalformedResponseError": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    },
+    "import:exchangelib.errors.ResponseMessageError": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    },
+    "import:exchangelib.folders.base.BaseFolder": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.items.Item": {
+      "verdict": "confirmed",
+      "why": "Item(...) created directly: ewsgraph creates a Message, CalendarItem or Contact"
+    },
+    "import:exchangelib.protocol.FaultTolerance": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.services.common.EWSAccountService": {
+      "verdict": "confirmed",
+      "why": "its own EWS SOAP services: cannot work on Graph"
+    },
+    "import:exchangelib.services.common.EWSService": {
+      "verdict": "confirmed",
+      "why": "its own EWS SOAP services: cannot work on Graph"
+    },
+    "import:exchangelib.util.MNS": {
+      "verdict": "confirmed",
+      "why": "EWS XML helpers: cannot work on Graph"
+    },
+    "import:exchangelib.util.TNS": {
+      "verdict": "confirmed",
+      "why": "EWS XML helpers: cannot work on Graph"
+    },
+    "import:exchangelib.util.add_xml_child": {
+      "verdict": "confirmed",
+      "why": "EWS XML helpers: cannot work on Graph"
+    },
+    "import:exchangelib.util.create_element": {
+      "verdict": "confirmed",
+      "why": "EWS XML helpers: cannot work on Graph"
+    },
+    "attribute:tois": {
+      "verdict": "confirmed",
+      "why": "account.root.tois: not in ewsgraph (use msg_folder_root)"
+    },
+    "attribute:recoverable_items_deletions": {
+      "verdict": "confirmed",
+      "why": "account.recoverable_items_deletions: not in ewsgraph"
+    },
+    "attribute:exchangelib.Folder.FIELDS": {
+      "verdict": "confirmed",
+      "why": "Folder.FIELDS: not in ewsgraph"
+    },
+    "attribute:supported_item_models": {
+      "verdict": "confirmed",
+      "why": "Folder.supported_item_models: not in ewsgraph"
+    },
+    "attribute:exchangelib.items.Message.FIELDS": {
+      "verdict": "confirmed",
+      "why": "Message.FIELDS: not in ewsgraph"
+    },
+    "attribute:exchangelib.items.Message.deregister": {
+      "verdict": "confirmed",
+      "why": "ExtendedProperty: planned for a later version (Graph's singleValueExtendedProperties)"
+    },
+    "attribute:close": {
+      "verdict": "false",
+      "why": "log_stream.close()"
+    },
+    "argument:Protocol()": {
+      "verdict": "confirmed",
+      "why": "Protocol(config=...) built by hand: exchangelib internals; ewsgraph's protocol is account.protocol"
+    }
+  },
+  "dimonb/calendar-sync": {
+    "attribute:register": {
+      "verdict": "false",
+      "why": "atexit.register / a decorator, not exchangelib's"
+    }
+  },
+  "DusanPaal/ar_account_clearing": {
+    "attribute:update_folder": {
+      "verdict": "confirmed",
+      "why": "root.update_folder(): not in ewsgraph"
+    }
+  },
+  "DusanPaal/claim_management": {
+    "attribute:update_folder": {
+      "verdict": "confirmed",
+      "why": "root.update_folder(): not in ewsgraph"
+    }
+  },
+  "edissyum/opencaptureformem": {
+    "attribute:client": {
+      "verdict": "false",
+      "why": "an IMAP connection's client"
+    }
+  },
+  "elastic/enterprise-search-microsoft-outlook-connector": {
+    "attribute:exchangelib.ewsdatetime": {
+      "verdict": "confirmed",
+      "why": "exchangelib.ewsdatetime.EWSDateTime: the module is missing"
+    }
+  },
+  "ErwSim/m365-tenant-migration": {
+    "argument:CalendarItem(uid=)": {
+      "verdict": "confirmed",
+      "why": "CalendarItem(uid=...) on create: Graph gives every event an iCalUId of its own, a UID cannot be set"
+    },
+    "attribute:headers": {
+      "verdict": "false",
+      "why": "requests' response.headers, not an item's"
+    }
+  },
+  "gauravjuvekar/remote-email-filtering": {
+    "attribute:uid": {
+      "verdict": "false",
+      "why": "its own Message type (IMAP uid)"
+    },
+    "attribute:parts": {
+      "verdict": "false",
+      "why": "pathlib parts"
+    },
+    "attribute:in_reply_to": {
+      "verdict": "confirmed",
+      "why": "Message.in_reply_to: not read yet"
+    }
+  },
+  "greeves89/AI-Employee": {
+    "import:exchangelib.Item": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    }
+  },
+  "Hanybadawy80/Ansible": {
+    "argument:CalendarItem(sensitivity=)": {
+      "verdict": "confirmed",
+      "why": "CalendarItem.sensitivity: not read yet (Graph: event sensitivity)"
+    },
+    "import:exchangelib.folders.DeletedItems": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.folders.RecoverableItemsDeletions": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "attribute:folder_collection": {
+      "verdict": "confirmed",
+      "why": "QuerySet.folder_collection: not in ewsgraph"
+    },
+    "attribute:conversation_topic": {
+      "verdict": "confirmed",
+      "why": "Message.conversation_topic: not read yet"
+    }
+  },
+  "indico/newdle": {
+    "import:exchangelib.errors.ErrorAddressSpaceNotFound": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    },
+    "import:exchangelib.errors.ErrorNoFreeBusyAccess": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    },
+    "import:exchangelib.errors.ErrorProxyRequestProcessingFailed": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph.errors has no such exception class"
+    }
+  },
+  "jimmyfnc/outlook_cleanup": {
+    "file:outlook_cleanup_ews.py": {
+      "verdict": "excluded",
+      "why": "an unterminated string at line 730: the file does not run with exchangelib either"
+    }
+  },
+  "lanwench/PKExchange": {
+    "argument:OAuth2Credentials()": {
+      "verdict": "false",
+      "why": "refresh_token= is refused by exchangelib's OAuth2Credentials too"
+    }
+  },
+  "leifdenby/ewstui": {
+    "attribute:search_folders": {
+      "verdict": "false",
+      "why": "its own cli_search.search_folders()"
+    },
+    "attribute:page_size": {
+      "verdict": "false",
+      "why": "its own config's page_size"
+    },
+    "attribute:resolve": {
+      "verdict": "false",
+      "why": "pathlib.Path.resolve(), not exchangelib's"
+    },
+    "attribute:domain": {
+      "verdict": "other-path",
+      "why": "NTLM domain from its own config"
+    },
+    "attribute:headers": {
+      "verdict": "false",
+      "why": "requests' response.headers, not an item's"
+    },
+    "attribute:retire_session": {
+      "verdict": "confirmed",
+      "why": "exchangelib's session pool internals"
+    },
+    "attribute:get_session": {
+      "verdict": "confirmed",
+      "why": "exchangelib's session pool internals"
+    },
+    "attribute:release_session": {
+      "verdict": "confirmed",
+      "why": "exchangelib's session pool internals"
+    },
+    "attribute:close_session": {
+      "verdict": "confirmed",
+      "why": "exchangelib's session pool internals"
+    },
+    "attribute:create_session": {
+      "verdict": "confirmed",
+      "why": "exchangelib's session pool internals"
+    },
+    "import:exchangelib.folders.Conflicts": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.folders.ConversationHistory": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.folders.LocalFailures": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.folders.RSSFeeds": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.folders.ServerFailures": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.folders.SyncIssues": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "query:parent_folder_id": {
+      "verdict": "confirmed",
+      "why": "a query on parent_folder_id: not in ewsgraph"
+    },
+    "attribute:clear_cache": {
+      "verdict": "confirmed",
+      "why": "root.clear_cache(): not in ewsgraph"
+    },
+    "attribute:parts": {
+      "verdict": "false",
+      "why": "pathlib parts"
+    }
+  },
+  "magenta-aps/osdatascanner": {
+    "attribute:headers": {
+      "verdict": "false",
+      "why": "requests' response.headers, not an item's"
+    },
+    "attribute:get_folder": {
+      "verdict": "confirmed",
+      "why": "root.get_folder(): not in ewsgraph"
+    },
+    "attribute:web_client_read_form_query_string": {
+      "verdict": "confirmed",
+      "why": "Graph's webLink instead; not read yet"
+    },
+    "import:exchangelib.items.calendar_item.OCCURRENCE": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.items.calendar_item.EXCEPTION": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    }
+  },
+  "plabautvix/REPOAUTOMATION": {
+    "attribute:headers": {
+      "verdict": "false",
+      "why": "requests' response.headers, not an item's"
+    }
+  },
+  "quzhi1/EwsPlayground": {
+    "import:exchangelib.autodiscover": {
+      "verdict": "confirmed",
+      "why": "exchangelib.autodiscover module: not in ewsgraph"
+    },
+    "attribute:exchangelib.autodiscover.discover": {
+      "verdict": "confirmed",
+      "why": "autodiscover.discover(): not in ewsgraph"
+    },
+    "attribute:config": {
+      "verdict": "confirmed",
+      "why": "protocol.config: not in ewsgraph"
+    },
+    "import:exchangelib.extended_properties.ExtendedProperty": {
+      "verdict": "confirmed",
+      "why": "ExtendedProperty: planned for a later version (Graph's singleValueExtendedProperties)"
+    },
+    "import:exchangelib.folders.AllItems": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "attribute:get_default_folder": {
+      "verdict": "confirmed",
+      "why": "root.get_default_folder(): not in ewsgraph"
+    },
+    "attribute:resolve": {
+      "verdict": "confirmed",
+      "why": "SingleFolderQuerySet(...).resolve(): not in ewsgraph"
+    },
+    "attribute:CONTAINER_CLASS": {
+      "verdict": "confirmed",
+      "why": "Folder.CONTAINER_CLASS: not in ewsgraph"
+    },
+    "attribute:item_class": {
+      "verdict": "confirmed",
+      "why": "Item.item_class: not read yet"
+    },
+    "attribute:WELLKNOWN_FOLDERS": {
+      "verdict": "confirmed",
+      "why": "root.WELLKNOWN_FOLDERS: not in ewsgraph"
+    },
+    "import:exchangelib.util.PrettyXmlHandler": {
+      "verdict": "confirmed",
+      "why": "EWS XML logging: cannot work on Graph"
+    },
+    "attribute:get_folder_fields": {
+      "verdict": "confirmed",
+      "why": "exchangelib internals"
+    },
+    "attribute:get_folders": {
+      "verdict": "confirmed",
+      "why": "exchangelib internals"
+    }
+  },
+  "rmaugusto/exchange-migration": {
+    "import:exchangelib.items.DistributionList": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "import:exchangelib.items.Persona": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "query:item_class": {
+      "verdict": "confirmed",
+      "why": "only('item_class'): not in ewsgraph"
+    },
+    "attribute:exchangelib.items.Contact.register": {
+      "verdict": "confirmed",
+      "why": "ExtendedProperty: planned for a later version (Graph's singleValueExtendedProperties)"
+    },
+    "attribute:exchangelib.items.MeetingRequest.register": {
+      "verdict": "confirmed",
+      "why": "ExtendedProperty: planned for a later version (Graph's singleValueExtendedProperties)"
+    },
+    "attribute:exchangelib.items.MeetingResponse.register": {
+      "verdict": "confirmed",
+      "why": "ExtendedProperty: planned for a later version (Graph's singleValueExtendedProperties)"
+    },
+    "attribute:exchangelib.items.MeetingCancellation.register": {
+      "verdict": "confirmed",
+      "why": "ExtendedProperty: planned for a later version (Graph's singleValueExtendedProperties)"
+    }
+  },
+  "robocorp/rpaframework": {
+    "import:exchangelib.folders.Inbox": {
+      "verdict": "confirmed",
+      "why": "the import fails: ewsgraph has no such module or name under this path"
+    },
+    "attribute:resolve": {
+      "verdict": "false",
+      "why": "pathlib.Path.resolve(), not exchangelib's"
+    },
+    "attribute:uid": {
+      "verdict": "false",
+      "why": "imaplib's uid() in ImapSmtp.py"
+    }
+  },
+  "telekom-security/officerscript": {
+    "attribute:is_response_requested": {
+      "verdict": "confirmed",
+      "why": "item.is_response_requested = False is not sent"
+    }
+  },
+  "UCL-MIRSG/azure-mail": {
+    "attribute:register": {
+      "verdict": "false",
+      "why": "atexit.register / a decorator, not exchangelib's"
+    },
+    "attribute:exchangelib.DistributionList": {
+      "verdict": "confirmed",
+      "why": "creating a DistributionList: not in ewsgraph"
+    }
+  },
+  "USEPA/content-ingestion-services": {
+    "attribute:archive_root": {
+      "verdict": "confirmed",
+      "why": "account.archive_root: not in ewsgraph (Graph has no archive mailbox access)"
+    },
+    "attribute:uid": {
+      "verdict": "false",
+      "why": "its own request model's uid"
+    },
+    "attribute:client": {
+      "verdict": "false",
+      "why": "boto3.client"
+    },
+    "attribute:sensitivity": {
+      "verdict": "false",
+      "why": "its own metadata's sensitivity"
+    }
+  },
+  "vwt-digital/ews-mail-ingest": {
+    "query:received_by": {
+      "verdict": "confirmed",
+      "why": "only() refuses the field, though some of them (attachments) are readable on the item"
+    },
+    "query:unique_body": {
+      "verdict": "confirmed",
+      "why": "only() refuses the field, though some of them (attachments) are readable on the item"
+    },
+    "attribute:unique_body": {
+      "verdict": "confirmed",
+      "why": "Message.unique_body: not read yet (Graph: uniqueBody)"
+    }
+  }
+}

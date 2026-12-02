@@ -1,0 +1,36 @@
+{
+  "id": "query.author",
+  "op": "messages.list",
+  "call": {
+    "filter": [
+      [
+        "author",
+        "exact",
+        "a@example.com"
+      ]
+    ]
+  },
+  "responses": [
+    {
+      "json": {
+        "value": []
+      }
+    }
+  ],
+  "expect_requests": [
+    {
+      "method": "GET",
+      "path": "/users/{mailbox}/mailFolders/inbox/messages",
+      "query": {
+        "$filter": "from/emailAddress/address eq 'a@example.com'",
+        "$top": "100"
+      },
+      "query_ignore": [
+        "$select"
+      ]
+    }
+  ],
+  "expect_result": {
+    "count": 0
+  }
+}

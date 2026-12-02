@@ -1,0 +1,34 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests tools
+      - run: pytest tests tools/tenant
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build
+      - run: python -m build
+      # the source distribution holds only the package, spec/, README, CHANGELOG, LICENSE.md, LICENSE-EXCEPTION.md, NOTICE and pyproject.toml
+      - run: |
+          test -z "$(tar tzf dist/*.tar.gz | grep -v -E '^[^/]+/(src/ewsgraph/.*|spec/.*|README.md|CHANGELOG.md|LICENSE.md|LICENSE-EXCEPTION.md|NOTICE|pyproject.toml|PKG-INFO|\.gitignore)?$')"
+      # the wheel works on its own: installed in a clean environment, outside the checkout
+      - run: |
+          python -m venv /tmp/wheel-env
+          /tmp/wheel-env/bin/pip install dist/*.whl
+          cd /tmp && /tmp/wheel-env/bin/python -c "import ewsgraph, importlib.metadata as m; assert m.version('ewsgraph') == ewsgraph.__version__; from ewsgraph.items import Message; assert Message.default_select()"
+          /tmp/wheel-env/bin/ewsgraph --help

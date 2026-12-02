@@ -1,0 +1,33 @@
+{
+  "id": "query.exists",
+  "op": "messages.list",
+  "call": {
+    "terminal": "exists"
+  },
+  "responses": [
+    {
+      "json": {
+        "value": [
+          {
+            "subject": "A"
+          }
+        ]
+      }
+    }
+  ],
+  "expect_requests": [
+    {
+      "method": "GET",
+      "path": "/users/{mailbox}/mailFolders/inbox/messages",
+      "query": {
+        "$top": "1"
+      },
+      "query_ignore": [
+        "$select"
+      ]
+    }
+  ],
+  "expect_result": {
+    "value": true
+  }
+}

@@ -1,0 +1,33 @@
+# Changelog
+
+## 0.1.1 (2 December 2026)
+
+- The commercial license is now sold through Polar (https://polar.sh) as merchant of record, since
+  Lemon Squeezy stops taking payments on 31 March 2027. `ewsgraph activate` and the 30-day check use
+  Polar's license key API; the buy link in the warning and README points to Polar's checkout. Lemon
+  Squeezy keys are no longer accepted (none were sold).
+- `ewsgraph activate` checks that a key is an ewsgraph key before it uses up an activation.
+
+## 0.1.0 (15 November 2026)
+
+The first release: exchangelib's API on Microsoft Graph.
+
+- Sign-in: `OAuth2Credentials` (client secret or certificate), `OAuth2AuthorizationCodeCredentials`,
+  `OAuth2LegacyCredentials`, `O365InteractiveConfiguration`; `DELEGATE` and `IMPERSONATION`.
+- Folders: the well-known folders, folder paths, `children`, `walk()`, `glob()`, `tree()`, folder
+  create, move and delete, `SingleFolderQuerySet`, `FolderCollection.find_folders()`, exchangelib's
+  folder classes.
+- Queries: `filter()` with every lookup, `exclude()`, `Q`, `order_by()`, `only()`, `values()`,
+  `values_list()`, slices, `count()`, `exists()`, `get()`, query strings.
+- Messages: send, drafts, reply, forward, move, copy, delete, attachments of any size, MIME,
+  `text_body`, `unique_body`, `headers`, `received_by`, threading fields.
+- Calendar: events, recurring series and their occurrences, meeting responses, other calendars,
+  free/busy, rooms and room lists.
+- Contacts and contact folders; automatic replies; `ExtendedProperty`; bulk operations over Graph
+  `$batch`.
+- Tasks on Microsoft To Do (`account.tasks`, `Task`), name resolution (`resolve_names`), distribution
+  list expansion (`expand_dl`), inbox rules (`account.rules`, `create_rule`, `set_rule`,
+  `delete_rule`), and `sync_items` / `sync_hierarchy` on Graph delta queries.
+- Ids in exchangelib's form, so stored ids keep working.
+- Every exchangelib name, from the same modules, and all its exception classes.
+- `ewsgraph doctor` checks an app registration; `ewsgraph activate` records a license.

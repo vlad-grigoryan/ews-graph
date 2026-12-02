@@ -1,0 +1,43 @@
+{
+  "id": "query.range",
+  "op": "messages.list",
+  "call": {
+    "filter": [
+      [
+        "datetime_received",
+        "range",
+        [
+          {
+            "$datetime": "2025-01-01T00:00:00Z"
+          },
+          {
+            "$datetime": "2025-02-01T00:00:00Z"
+          }
+        ]
+      ]
+    ]
+  },
+  "responses": [
+    {
+      "json": {
+        "value": []
+      }
+    }
+  ],
+  "expect_requests": [
+    {
+      "method": "GET",
+      "path": "/users/{mailbox}/mailFolders/inbox/messages",
+      "query": {
+        "$filter": "(receivedDateTime ge 2025-01-01T00:00:00Z and receivedDateTime le 2025-02-01T00:00:00Z)",
+        "$top": "100"
+      },
+      "query_ignore": [
+        "$select"
+      ]
+    }
+  ],
+  "expect_result": {
+    "count": 0
+  }
+}

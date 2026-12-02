@@ -1,0 +1,10 @@
+{"id": "inbox.unread.newest20", "op": "messages.list",
+ "description": "Walking skeleton (PLAN.md example). InefficientFilter: the $orderby field must lead $filter; 1601-01-01 is the FILETIME floor (assumption, confirm on tenant).",
+ "call": {"folder": "inbox", "filter": [["is_read", "exact", false]],
+          "order_by": ["-datetime_received"], "slice": [0, 20]},
+ "responses": ["responses/inbox_page1.json"],
+ "expect_requests": [{"method": "GET", "path": "/users/{mailbox}/mailFolders/inbox/messages",
+   "query": {"$filter": "receivedDateTime ge 1601-01-01T00:00:00Z and isRead eq false",
+             "$orderby": "receivedDateTime desc", "$top": "20"},
+   "query_ignore": ["$select"]}],
+ "expect_result": {"count": 20}}

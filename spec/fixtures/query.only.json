@@ -1,0 +1,30 @@
+{
+  "id": "query.only",
+  "op": "messages.list",
+  "call": {
+    "only": [
+      "subject",
+      "is_read"
+    ]
+  },
+  "responses": [
+    {
+      "json": {
+        "value": []
+      }
+    }
+  ],
+  "expect_requests": [
+    {
+      "method": "GET",
+      "path": "/users/{mailbox}/mailFolders/inbox/messages",
+      "query": {
+        "$select": "subject,isRead,changeKey",
+        "$top": "100"
+      }
+    }
+  ],
+  "expect_result": {
+    "count": 0
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "query.or",
+  "op": "messages.list",
+  "call": {
+    "where": {
+      "or": [
+        [
+          "subject",
+          "exact",
+          "A"
+        ],
+        [
+          "is_read",
+          "exact",
+          false
+        ]
+      ]
+    }
+  },
+  "responses": [
+    {
+      "json": {
+        "value": []
+      }
+    }
+  ],
+  "expect_requests": [
+    {
+      "method": "GET",
+      "path": "/users/{mailbox}/mailFolders/inbox/messages",
+      "query": {
+        "$filter": "(subject eq 'A' or isRead eq false)",
+        "$top": "100"
+      },
+      "query_ignore": [
+        "$select"
+      ]
+    }
+  ],
+  "expect_result": {
+    "count": 0
+  }
+}

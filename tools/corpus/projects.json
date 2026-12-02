@@ -1,0 +1,596 @@
+{
+  "searched": "2026-11-14",
+  "queries": [
+    "OAuth2Credentials exchangelib language:Python",
+    "OAuth2Credentials \"from exchangelib\" language:Python",
+    "OAuth2AuthorizationCodeCredentials exchangelib language:Python",
+    "O365InteractiveConfiguration language:Python",
+    "OAuth2LegacyCredentials language:Python"
+  ],
+  "rule": "Every repository the queries found, except exchangelib itself, vendored copies of exchangelib, copies of another kept repository (mail module 90% or more the same) and offensive tools.",
+  "excluded": {
+    "ecederstrand/exchangelib": "exchangelib itself",
+    "mggger/ews-mcp": "a reworked copy of azizmazrou/ews-mcp",
+    "GitTiagoOliveira/checkmk": "a copy of Checkmk/checkmk",
+    "IsaFG/demisto-mirror": "a mirror of demisto/content",
+    "AsgerHL/Bachelor_POC": "a copy of magenta-aps/osdatascanner",
+    "Delacrobix/one-lake-connector-part-II, DenisPankiv/lw3, getalana/connectors, ghcpd/v-quansenwen_26_02_11_case, ghcpd/v-quansenwen_26_02_12_case": "copies of elastic/connectors",
+    "lik0914/rpaframework, rman1223/rpaframework, prferrari/RPA-Test, saearth/robot_test, yihleego/Robot_CompromisoAysa": "copies of robocorp/rpaframework (some vendored in site-packages)",
+    "maherparkar/automatic_claim_evaluation, terabyte-sourcer/async_calendar_Chile_project": "only a vendored exchangelib in site-packages",
+    "booisbrendon31/pentest-toolkit, sensepost/mail-in-the-middle": "offensive security tools, not the buyers' code",
+    "DusanPaal/ar_payment_advice_converter": "its mail module is 91% the same as DusanPaal/ar_account_items_updater's (difflib ratio by line)"
+  },
+  "projects": [
+    {
+      "repo": "andylu1988/UniversalEmailCleaner",
+      "commit": "e9b37977a2424e58b0963c3a90d67963599084de",
+      "scope": [],
+      "license": "NOASSERTION",
+      "stars": 1,
+      "pushed": "2026-09-30",
+      "hits": [
+        "universal_email_cleaner.py"
+      ]
+    },
+    {
+      "repo": "aws-samples/sample-smart-email-solution",
+      "commit": "d05e934601cea0d08b5a86c359799372d7f628c9",
+      "scope": [
+        "exchange-ews-connector"
+      ],
+      "license": "MIT-0",
+      "stars": 0,
+      "pushed": "2026-02-11",
+      "hits": [
+        "exchange-ews-connector/modules/ews_client.py"
+      ]
+    },
+    {
+      "repo": "azizmazrou/ews-mcp",
+      "commit": "661455af2cff43d8e25e1941157e8f62144e5929",
+      "scope": [
+        "src"
+      ],
+      "license": "MIT",
+      "stars": 37,
+      "pushed": "2026-11-14",
+      "hits": [
+        "src/auth.py"
+      ]
+    },
+    {
+      "repo": "baszoetekouw/SurfChange",
+      "commit": "09d8a79b3eb98fa91c78879bd7e8ee5da17e5909",
+      "scope": [],
+      "license": "MIT",
+      "stars": 0,
+      "pushed": "2024-05-24",
+      "hits": [
+        "surfagenda/surfagenda.py",
+        "test.py",
+        "test2.py"
+      ]
+    },
+    {
+      "repo": "bennoloeffler/kim-hosting-test",
+      "commit": "0b6fa3f30e168108e9cbeb9d41eaf2707348c689",
+      "scope": [],
+      "license": "none",
+      "stars": 0,
+      "pushed": "2025-09-24",
+      "hits": [
+        "ms_ews_email.py",
+        "ms_ews_email_env.py"
+      ]
+    },
+    {
+      "repo": "bohemtucsok/homeassistant-exchange-calendar",
+      "commit": "9831a5e5518b949d943fe1507ea09b82691a0966",
+      "scope": [
+        "custom_components"
+      ],
+      "license": "MIT",
+      "stars": 9,
+      "pushed": "2026-10-22",
+      "hits": [
+        "custom_components/exchange_calendar/exchange_client.py"
+      ]
+    },
+    {
+      "repo": "bougui505/misc",
+      "commit": "e22837d68558678669a22a397fa5ab241caa72f8",
+      "scope": [
+        "shell/outlook_to_google_calendar"
+      ],
+      "license": "none",
+      "stars": 3,
+      "pushed": "2026-11-10",
+      "hits": [
+        "shell/outlook_to_google_calendar/ews_to_gcal.py"
+      ]
+    },
+    {
+      "repo": "Checkmk/checkmk",
+      "commit": "c9bf4ae8a0d261ee7b612c71528dcdc96ca9eb98",
+      "scope": [
+        "cmk/plugins/emailchecks"
+      ],
+      "license": "GPL-2.0",
+      "stars": 2645,
+      "pushed": "2026-11-13",
+      "hits": [
+        "cmk/plugins/emailchecks/lib/connections.py"
+      ]
+    },
+    {
+      "repo": "DarrenRobinson500/riscentric",
+      "commit": "4492f50f56055e7f9aad0aadd9112f2bb9f8cff4",
+      "scope": [],
+      "license": "none",
+      "stars": 0,
+      "pushed": "2024-07-07",
+      "hits": [
+        "app/email_microsoft_test.py"
+      ]
+    },
+    {
+      "repo": "demisto/content",
+      "commit": "9db3182b2743f5b7be0bf88227b0a7f1ad5c2932",
+      "scope": [
+        "Packs/MicrosoftExchangeOnline/Integrations/EWSO365",
+        "Packs/ApiModules/Scripts/EWSApiModule"
+      ],
+      "license": "MIT",
+      "stars": 1325,
+      "pushed": "2026-11-14",
+      "hits": [
+        "Packs/ApiModules/Scripts/EWSApiModule/EWSApiModule.py",
+        "Packs/ApiModules/Scripts/EWSApiModule/EWSApiModule_test.py",
+        "Packs/MicrosoftExchangeOnline/Integrations/EWSO365/EWSO365.py",
+        "Packs/MicrosoftExchangeOnline/Integrations/EWSO365/EWSO365_test.py"
+      ]
+    },
+    {
+      "repo": "dimonb/calendar-sync",
+      "commit": "2c8586f844dba6e0c893f52df5f1f19cb943ae3c",
+      "scope": [
+        "calendar_sync"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "pushed": "2026-09-30",
+      "hits": [
+        "calendar_sync/calendars/exchange_calendar.py",
+        "test_ews_dataplane.py"
+      ]
+    },
+    {
+      "repo": "DusanPaal/ar_account_clearing",
+      "commit": "e87560757a26794a1c17315454ac5e79d9cf3ec9",
+      "scope": [],
+      "license": "none",
+      "stars": 0,
+      "pushed": "2024-09-17",
+      "hits": [
+        "engine/biaMail.py"
+      ]
+    },
+    {
+      "repo": "DusanPaal/ar_account_items_updater",
+      "commit": "638305f1ab58cdcb20f6bf58eb0fab4f7de6e047",
+      "scope": [],
+      "license": "none",
+      "stars": 0,
+      "pushed": "2024-09-16",
+      "hits": [
+        "server/engine/mails.py"
+      ]
+    },
+    {
+      "repo": "DusanPaal/ar_overdue_report",
+      "commit": "06472a9455bbd6984c44d1fed971dd4c4cfd0190",
+      "scope": [],
+      "license": "none",
+      "stars": 0,
+      "pushed": "2024-09-17",
+      "hits": [
+        "app/engine/mails.py"
+      ]
+    },
+    {
+      "repo": "DusanPaal/claim_management",
+      "commit": "ea737b52fbd10a2ca44a1dbb6ce6f6ecf1f8de5a",
+      "scope": [],
+      "license": "none",
+      "stars": 1,
+      "pushed": "2024-09-17",
+      "hits": [
+        "app/storage/mails.py"
+      ]
+    },
+    {
+      "repo": "DusanPaal/email_attachments_downloader",
+      "commit": "9220ee8db0e5982a587b8fc5fb59bb6dc8fe913c",
+      "scope": [],
+      "license": "none",
+      "stars": 0,
+      "pushed": "2024-08-20",
+      "hits": [
+        "app/mails.py"
+      ]
+    },
+    {
+      "repo": "DusanPaal/gl_bonus_reconciler",
+      "commit": "afc5857828c46038d0f0c9c0710371b7ac1d2470",
+      "scope": [],
+      "license": "none",
+      "stars": 0,
+      "pushed": "2024-09-17",
+      "hits": [
+        "app/engine/biaMail.py"
+      ]
+    },
+    {
+      "repo": "edissyum/opencaptureformem",
+      "commit": "dc7d82f2e554176c2c466ec2ed85f4e521c2b6c7",
+      "scope": [
+        "src"
+      ],
+      "license": "GPL-3.0",
+      "stars": 2,
+      "pushed": "2026-11-05",
+      "hits": [
+        "src/classes/Mail.py"
+      ]
+    },
+    {
+      "repo": "elastic/connectors",
+      "commit": "1b78e2863b24d86bcebc79915613ab9f38564d55",
+      "scope": [
+        "app/connectors_service/connectors/sources/outlook"
+      ],
+      "license": "NOASSERTION",
+      "stars": 134,
+      "pushed": "2026-11-14",
+      "hits": [
+        "app/connectors_service/connectors/sources/outlook/client.py"
+      ]
+    },
+    {
+      "repo": "elastic/enterprise-search-microsoft-outlook-connector",
+      "commit": "af309afbcc15646edfa92ccdeca7c5298f65d936",
+      "scope": [
+        "ees_microsoft_outlook"
+      ],
+      "license": "NOASSERTION",
+      "stars": 1,
+      "pushed": "2025-04-15",
+      "hits": [
+        "ees_microsoft_outlook/office365_user.py"
+      ]
+    },
+    {
+      "repo": "ErwSim/m365-tenant-migration",
+      "commit": "a8056f68a701bada6f517450dab276281df5fcbb",
+      "scope": [],
+      "license": "MIT",
+      "stars": 0,
+      "pushed": "2026-07-17",
+      "hits": [
+        "scripts/pipeline.py"
+      ]
+    },
+    {
+      "repo": "gauravjuvekar/remote-email-filtering",
+      "commit": "5cdeab0ed50f08ccb7faf4df6d432a99620c4337",
+      "scope": [
+        "src"
+      ],
+      "license": "MIT",
+      "stars": 1,
+      "pushed": "2026-08-04",
+      "hits": [
+        "src/remote_email_filtering/remote.py"
+      ]
+    },
+    {
+      "repo": "greeves89/AI-Employee",
+      "commit": "c3d20b8b639c6f5b1a4d49c3f79242d0f686a4ba",
+      "scope": [
+        "orchestrator/app/core"
+      ],
+      "license": "NOASSERTION",
+      "stars": 18,
+      "pushed": "2026-11-14",
+      "hits": [
+        "orchestrator/app/core/exchange_mcp.py"
+      ]
+    },
+    {
+      "repo": "Hanybadawy80/Ansible",
+      "commit": "1091d3652427e97686776ede2e2dff6fa91b1f16",
+      "scope": [
+        "exchange 2"
+      ],
+      "license": "none",
+      "stars": 1,
+      "pushed": "2024-08-14",
+      "hits": [
+        "exchange 2/configuration.py"
+      ]
+    },
+    {
+      "repo": "Iddorot/Scripts",
+      "commit": "596ea05e85975620bfc4213ebd0abb06e8b7413d",
+      "scope": [
+        "PythonFunctions/app-registration-reminder"
+      ],
+      "license": "none",
+      "stars": 0,
+      "pushed": "2026-05-24",
+      "hits": [
+        "PythonFunctions/app-registration-reminder/app-registration-secret-reminder/__init__.py"
+      ]
+    },
+    {
+      "repo": "indico/newdle",
+      "commit": "abf800bec3cacf970bd896559e4141a9c2e55603",
+      "scope": [
+        "newdle/providers/free_busy"
+      ],
+      "license": "MIT",
+      "stars": 124,
+      "pushed": "2026-10-28",
+      "hits": [
+        "newdle/providers/free_busy/exchange.py"
+      ]
+    },
+    {
+      "repo": "jimmyfnc/outlook_cleanup",
+      "commit": "a358ae6191fcbb4b040ef076235ae9b9c2f6197e",
+      "scope": [],
+      "license": "GPL-3.0",
+      "stars": 0,
+      "pushed": "2025-07-29",
+      "hits": [
+        "outlook_cleanup_ews.py"
+      ]
+    },
+    {
+      "repo": "lanwench/PKExchange",
+      "commit": "65781854013a6cb446a674a57a127053a765b607",
+      "scope": [
+        "Private"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "pushed": "2026-11-09",
+      "hits": [
+        "Private/extract_365_emails.py"
+      ]
+    },
+    {
+      "repo": "leifdenby/ewstui",
+      "commit": "c14f71c970dd6d558b568bf761935bed78a4c9e2",
+      "scope": [
+        "ewstui"
+      ],
+      "license": "none",
+      "stars": 1,
+      "pushed": "2026-11-12",
+      "hits": [
+        "ewstui/auth.py"
+      ]
+    },
+    {
+      "repo": "magenta-aps/osdatascanner",
+      "commit": "1b86e5e2cbb16972896ba2fadf32711d1a62b59b",
+      "scope": [
+        "src/os2datascanner/engine2/model"
+      ],
+      "license": "NOASSERTION",
+      "stars": 5,
+      "pushed": "2026-11-10",
+      "hits": [
+        "src/os2datascanner/engine2/model/ews.py",
+        "src/os2datascanner/engine2/tests/test_ews.py"
+      ]
+    },
+    {
+      "repo": "Method-B-Ltd/snippets",
+      "commit": "5d15c6903e5a0fb23c5877622418ff6630caca7b",
+      "scope": [
+        "m365-mover"
+      ],
+      "license": "NOASSERTION",
+      "stars": 0,
+      "pushed": "2026-06-29",
+      "hits": [
+        "m365-mover/mover.py"
+      ]
+    },
+    {
+      "repo": "Moriz82/outlook-mcp",
+      "commit": "90a4881cc3c72bad2c0d06b44fc6b39493864fc9",
+      "scope": [],
+      "license": "none",
+      "stars": 0,
+      "pushed": "2026-06-16",
+      "hits": [
+        "src/outlook_mcp/ews_client.py"
+      ]
+    },
+    {
+      "repo": "nirvana-devai/landing_nirvana",
+      "commit": "a2620a7eecc807d0e64ce82484979e77fd7e703f",
+      "scope": [
+        "lambda_contact"
+      ],
+      "license": "none",
+      "stars": 0,
+      "pushed": "2024-06-13",
+      "hits": [
+        "lambda_contact/main.py"
+      ]
+    },
+    {
+      "repo": "pandorafms/pandorafms",
+      "commit": "51606144ad9d7537ec7db08f90d35356821947be",
+      "scope": [
+        "pandora_plugins/Exchange_mail"
+      ],
+      "license": "none",
+      "stars": 474,
+      "pushed": "2026-03-19",
+      "hits": [
+        "pandora_plugins/Exchange_mail/exchange_mail.py"
+      ]
+    },
+    {
+      "repo": "plabautvix/REPOAUTOMATION",
+      "commit": "8c1d5188e54344b3f89db6fb0c23574730e721ee",
+      "scope": [],
+      "license": "none",
+      "stars": 0,
+      "pushed": "2026-05-05",
+      "hits": [
+        "outlook_email_scanner.py"
+      ]
+    },
+    {
+      "repo": "quzhi1/EwsPlayground",
+      "commit": "11fa383167aeead096cf8435850b8fbdb209c1a5",
+      "scope": [],
+      "license": "MIT",
+      "stars": 0,
+      "pushed": "2025-09-05",
+      "hits": [
+        "oauth.py"
+      ]
+    },
+    {
+      "repo": "rmaugusto/exchange-migration",
+      "commit": "c78618080d5282a4f5a97cb3fd255f17d3f44abc",
+      "scope": [
+        "exchange-migration"
+      ],
+      "license": "none",
+      "stars": 0,
+      "pushed": "2024-04-14",
+      "hits": [
+        "exchange-migration/utils.py"
+      ]
+    },
+    {
+      "repo": "robocorp/rpaframework",
+      "commit": "28d63f055bd60afbd8b65d6d0471835d577c40a2",
+      "scope": [
+        "packages/main/src/RPA/Email"
+      ],
+      "license": "Apache-2.0",
+      "stars": 1585,
+      "pushed": "2026-11-13",
+      "hits": [
+        "packages/main/src/RPA/Email/Exchange.py"
+      ]
+    },
+    {
+      "repo": "telekom-security/officerscript",
+      "commit": "b89b38620cde2d3ff7bb49461230c78ebd7c3a73",
+      "scope": [],
+      "license": "GPL-3.0",
+      "stars": 4,
+      "pushed": "2023-07-04",
+      "hits": [
+        "helper/selection_json2exchange.py"
+      ]
+    },
+    {
+      "repo": "TheDataJanit0r/scrapping_open_positions",
+      "commit": "b440d0b677e315b6e551df89c9d33d233990c3bc",
+      "scope": [],
+      "license": "none",
+      "stars": 0,
+      "pushed": "2024-05-27",
+      "hits": [
+        "main.py"
+      ]
+    },
+    {
+      "repo": "TigerODM/TigerODM",
+      "commit": "faeeb50ffeb449e1e6fc64ff2879cdb605d1aa60",
+      "scope": [
+        "orangecontrib/IO4IT"
+      ],
+      "license": "none",
+      "stars": 4,
+      "pushed": "2026-11-09",
+      "hits": [
+        "orangecontrib/IO4IT/utils/mail.py"
+      ]
+    },
+    {
+      "repo": "UCL-ARC/rred-reports",
+      "commit": "e88eb75317744fcbe7556d0c7faa3fb688446898",
+      "scope": [
+        "src"
+      ],
+      "license": "MIT",
+      "stars": 1,
+      "pushed": "2026-07-27",
+      "hits": [
+        "src/rred_reports/reports/auth.py"
+      ]
+    },
+    {
+      "repo": "UCL-MIRSG/azure-mail",
+      "commit": "8f924a2cd560e786d2743990d400598fdea1fb0f",
+      "scope": [
+        "src"
+      ],
+      "license": "MIT",
+      "stars": 3,
+      "pushed": "2026-11-02",
+      "hits": [
+        "src/azure_mail/main.py"
+      ]
+    },
+    {
+      "repo": "USEPA/content-ingestion-services",
+      "commit": "e512fe3909df36458ba2c0d54c8bb7e2e3450d38",
+      "scope": [
+        "cis"
+      ],
+      "license": "none",
+      "stars": 0,
+      "pushed": "2023-05-15",
+      "hits": [
+        "cis/cis_requests.py"
+      ]
+    },
+    {
+      "repo": "vwt-digital-solutions/fin-basware-int",
+      "commit": "4c39a1c5e0fb906e657d0715b0e3df62c18f8034",
+      "scope": [],
+      "license": "GPL-3.0",
+      "stars": 0,
+      "pushed": "2023-02-08",
+      "hits": [
+        "functions/ews-mail-export/mail.py"
+      ]
+    },
+    {
+      "repo": "vwt-digital/ews-mail-ingest",
+      "commit": "facef859b4f7caa65c9c36034749854f1992fb47",
+      "scope": [
+        "functions/ews-mail-ingest"
+      ],
+      "license": "GPL-3.0",
+      "stars": 0,
+      "pushed": "2023-09-21",
+      "hits": [
+        "functions/ews-mail-ingest/mail.py"
+      ]
+    }
+  ]
+}

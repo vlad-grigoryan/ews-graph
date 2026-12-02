@@ -1,0 +1,46 @@
+{
+  "id": "query.negate",
+  "op": "messages.list",
+  "description": "~Q(...) | Q(...): not() inside an or.",
+  "call": {
+    "where": {
+      "or": [
+        {
+          "not": [
+            "subject",
+            "exact",
+            "x"
+          ]
+        },
+        [
+          "is_read",
+          "exact",
+          false
+        ]
+      ]
+    }
+  },
+  "responses": [
+    {
+      "json": {
+        "value": []
+      }
+    }
+  ],
+  "expect_requests": [
+    {
+      "method": "GET",
+      "path": "/users/{mailbox}/mailFolders/inbox/messages",
+      "query": {
+        "$filter": "(not(subject eq 'x') or isRead eq false)",
+        "$top": "100"
+      },
+      "query_ignore": [
+        "$select"
+      ]
+    }
+  ],
+  "expect_result": {
+    "count": 0
+  }
+}

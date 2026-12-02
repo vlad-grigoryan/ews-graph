@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ewsgraph field map for one model (spec/fields/<model>.json)",
+  "type": "object",
+  "required": [
+    "model",
+    "fields"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "model": {
+      "type": "string",
+      "description": "exchangelib class name, e.g. Message"
+    },
+    "graph_type": {
+      "type": "string",
+      "description": "Graph resource type, e.g. microsoft.graph.message"
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "graph",
+          "type"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "exchangelib attribute"
+          },
+          "graph": {
+            "type": "string",
+            "description": "top-level Graph property used in $select"
+          },
+          "filter_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "OData path for $filter/$orderby; null = not filterable"
+          },
+          "sortable": {
+            "type": "boolean",
+            "default": false
+          },
+          "read_only": {
+            "type": "boolean",
+            "default": false
+          },
+          "type": {
+            "type": "string",
+            "description": "converter name, defined by ewsgraph.fields"
+          },
+          "type_args": {
+            "type": "object"
+          },
+          "status": {
+            "type": "object",
+            "properties": {
+              "py": {
+                "type": "string"
+              },
+              "js": {
+                "type": "string"
+              }
+            }
+          },
+          "notes": {
+            "type": "string"
+          },
+          "order_floor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "OData lower bound literal for InefficientFilter when sorted under a $filter without its own condition; ASSUMPTION, confirm on tenant"
+          }
+        }
+      }
+    },
+    "unsupported": {
+      "type": "array",
+      "description": "exchangelib fields with no Graph equivalent -> UnsupportedField",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "reason"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "replacement": {
+            "type": "string"
+          },
+          "graph": {
+            "type": "string",
+            "description": "Graph property that exists but is not mapped yet; omit when Graph has no equivalent"
+          }
+        }
+      }
+    }
+  }
+}

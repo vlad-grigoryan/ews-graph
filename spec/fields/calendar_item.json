@@ -1,0 +1,424 @@
+{
+  "model": "CalendarItem",
+  "graph_type": "microsoft.graph.event",
+  "fields": [
+    {
+      "name": "subject",
+      "graph": "subject",
+      "type": "str",
+      "filter_path": "subject",
+      "sortable": true,
+      "read_only": false
+    },
+    {
+      "name": "body",
+      "graph": "body",
+      "type": "body",
+      "filter_path": "body/content",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "categories",
+      "graph": "categories",
+      "type": "strings",
+      "filter_path": "categories",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "importance",
+      "graph": "importance",
+      "type": "importance",
+      "filter_path": "importance",
+      "sortable": true,
+      "read_only": false
+    },
+    {
+      "name": "datetime_created",
+      "graph": "createdDateTime",
+      "type": "datetime",
+      "filter_path": "createdDateTime",
+      "sortable": true,
+      "read_only": true,
+      "order_floor": "1601-01-01T00:00:00Z"
+    },
+    {
+      "name": "last_modified_time",
+      "graph": "lastModifiedDateTime",
+      "type": "datetime",
+      "filter_path": "lastModifiedDateTime",
+      "sortable": true,
+      "read_only": true,
+      "order_floor": "1601-01-01T00:00:00Z"
+    },
+    {
+      "name": "has_attachments",
+      "graph": "hasAttachments",
+      "type": "bool",
+      "filter_path": "hasAttachments",
+      "sortable": true,
+      "read_only": true
+    },
+    {
+      "name": "start",
+      "graph": "start",
+      "type": "event_datetime",
+      "filter_path": "start/dateTime",
+      "sortable": true,
+      "read_only": false
+    },
+    {
+      "name": "end",
+      "graph": "end",
+      "type": "event_datetime",
+      "filter_path": "end/dateTime",
+      "sortable": true,
+      "read_only": false
+    },
+    {
+      "name": "is_all_day",
+      "graph": "isAllDay",
+      "type": "bool",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "location",
+      "graph": "location",
+      "type": "location",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "organizer",
+      "graph": "organizer",
+      "type": "mailbox",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": true
+    },
+    {
+      "name": "required_attendees",
+      "graph": "attendees",
+      "type": "required_attendees",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "optional_attendees",
+      "graph": "attendees",
+      "type": "optional_attendees",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "legacy_free_busy_status",
+      "graph": "showAs",
+      "type": "freebusy",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "reminder_is_set",
+      "graph": "isReminderOn",
+      "type": "bool",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "reminder_minutes_before_start",
+      "graph": "reminderMinutesBeforeStart",
+      "type": "int",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "recurrence",
+      "graph": "recurrence",
+      "type": "recurrence",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "type",
+      "graph": "type",
+      "type": "calendar_item_type",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": true
+    },
+    {
+      "name": "is_recurring",
+      "graph": "type",
+      "type": "is_recurring",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": true
+    },
+    {
+      "name": "recurrence_id",
+      "graph": "originalStart",
+      "type": "datetime",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": true
+    },
+    {
+      "name": "original_start",
+      "graph": "originalStart",
+      "type": "datetime",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": true
+    },
+    {
+      "name": "my_response_type",
+      "graph": "responseStatus",
+      "type": "response_type",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": true
+    },
+    {
+      "name": "is_cancelled",
+      "graph": "isCancelled",
+      "type": "bool",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": true
+    },
+    {
+      "name": "uid",
+      "graph": "iCalUId",
+      "type": "ical_uid",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": true
+    },
+    {
+      "name": "sensitivity",
+      "graph": "sensitivity",
+      "type": "sensitivity",
+      "filter_path": "sensitivity",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "resources",
+      "graph": "attendees",
+      "type": "resource_attendees",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "is_response_requested",
+      "graph": "responseRequested",
+      "type": "bool",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "is_online_meeting",
+      "graph": "isOnlineMeeting",
+      "type": "bool",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": true
+    }
+  ],
+  "unsupported": [
+    {
+      "name": "conversation_id",
+      "reason": "Graph events have no conversationId (checked on a tenant 11.11.2026: $select=conversationId returns HTTP 400)."
+    },
+    {
+      "name": "mime_content",
+      "reason": "Graph has no MIME for events: GET /events/{id}/$value answers HTTP 405 (checked on a tenant 12.11.2026)."
+    },
+    {
+      "name": "attachments",
+      "reason": "Graph cannot filter or sort on attachments. Reading them works: item.attachments and only('attachments') (GET .../attachments on first access).",
+      "graph": "attachments"
+    },
+    {
+      "name": "item_class",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "size",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "in_reply_to",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "is_submitted",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "is_from_me",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "is_resend",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "is_unmodified",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "response_objects",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "reminder_due_by",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "display_cc",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "display_to",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "culture",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "effective_rights",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "last_modified_name",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "is_associated",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "web_client_edit_form_query_string",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "when",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "conflicting_meeting_count",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "adjacent_meeting_count",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "conflicting_meetings",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "adjacent_meetings",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "duration",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "appointment_reply_time",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "appointment_sequence_number",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "appointment_state",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "_meeting_timezone",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "_start_timezone",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "_end_timezone",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "conference_type",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "meeting_workspace_url",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "net_show_url",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "parent_folder_id",
+      "reason": "Graph events have no parentFolderId: an event belongs to a calendar (CalendarItem.folder)."
+    },
+    {
+      "name": "text_body",
+      "reason": "Graph cannot filter or sort on the text body. Reading it works: item.text_body and only('text_body') fetch it with Prefer: outlook.body-content-type=\"text\" (one $batch per 20 items of a query).",
+      "replacement": "item.text_body to read it; filter on body (body__contains=...) to search the body"
+    },
+    {
+      "name": "datetime_received",
+      "reason": "This field is not mapped by the v0.1 item model."
+    },
+    {
+      "name": "is_draft",
+      "reason": "This field is not mapped by the v0.1 item model."
+    },
+    {
+      "name": "headers",
+      "reason": "This field is not mapped by the v0.1 item model."
+    },
+    {
+      "name": "datetime_sent",
+      "reason": "This field is not mapped by the v0.1 item model."
+    },
+    {
+      "name": "unique_body",
+      "reason": "Graph events have no uniqueBody (Graph answers HTTP 400, checked on a tenant 15.11.2026)."
+    },
+    {
+      "name": "is_meeting",
+      "reason": "This field is not mapped by the v0.1 item model."
+    },
+    {
+      "name": "meeting_request_was_sent",
+      "reason": "This field is not mapped by the v0.1 item model."
+    },
+    {
+      "name": "allow_new_time_proposal",
+      "reason": "This field is not mapped by the v0.1 item model."
+    },
+    {
+      "name": "web_client_read_form_query_string",
+      "reason": "Graph's event webLink is another URL than EWS's WebClientReadFormQueryString (?itemid=...&path=/calendar/item; checked on 72 events and occurrences, 15.11.2026); a message's webLink is the same and is mapped."
+    }
+  ]
+}

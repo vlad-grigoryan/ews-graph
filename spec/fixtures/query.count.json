@@ -1,0 +1,37 @@
+{
+  "id": "query.count",
+  "op": "messages.list",
+  "call": {
+    "terminal": "count",
+    "filter": [
+      [
+        "is_read",
+        "exact",
+        false
+      ]
+    ]
+  },
+  "responses": [
+    {
+      "json": {
+        "@odata.count": 3,
+        "value": []
+      }
+    }
+  ],
+  "expect_requests": [
+    {
+      "method": "GET",
+      "path": "/users/{mailbox}/mailFolders/inbox/messages",
+      "query": {
+        "$filter": "isRead eq false",
+        "$top": "1",
+        "$count": "true",
+        "$select": "id"
+      }
+    }
+  ],
+  "expect_result": {
+    "count": 3
+  }
+}

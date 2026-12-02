@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ewsgraph test case (language-neutral)",
+  "type": "object",
+  "required": [
+    "id",
+    "op",
+    "call"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+$"
+    },
+    "op": {
+      "type": "string",
+      "description": "id of a spec/operations record, e.g. messages.list"
+    },
+    "description": {
+      "type": "string"
+    },
+    "call": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "folder": {
+          "type": "string",
+          "description": "Account attribute: inbox, sent, drafts, trash, junk, ..."
+        },
+        "search": {
+          "type": "string",
+          "description": "exchangelib's query string, filter(\"...\"): Graph $search. Combined with nothing else but order_by, only, slice and the terminal."
+        },
+        "filter": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "where": {
+          "$ref": "#/$defs/node"
+        },
+        "order_by": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "only": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "slice": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "terminal": {
+          "enum": [
+            "list",
+            "count",
+            "exists",
+            "get",
+            "values",
+            "values_list"
+          ]
+        },
+        "terminal_args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "flat": {
+          "type": "boolean"
+        }
+      }
+    },
+    "responses": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "description": "path under spec/, e.g. responses/inbox_page1.json"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "integer"
+              },
+              "headers": {
+                "type": "object"
+              },
+              "json": {}
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "expect_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "method",
+          "path"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "method": {
+            "enum": [
+              "GET",
+              "POST",
+              "PATCH",
+              "PUT",
+              "DELETE"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "description": "{mailbox} is replaced by the test mailbox"
+          },
+          "query": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "exact match of all params except query_ignore"
+          },
+          "query_ignore": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "json": {}
+        }
+      }
+    },
+    "expect_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "value": {}
+      }
+    },
+    "expect_error": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "class name in ewsgraph.errors"
+        },
+        "contains": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "value": {
+      "description": "JSON value; {\"$datetime\": ISO} and {\"$date\": ISO} for dates"
+    },
+    "condition": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/value"
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "node": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/condition"
+        },
+        {
+          "type": "object",
+          "required": [
+            "and"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "and": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "or"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "or": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/node"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/node"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

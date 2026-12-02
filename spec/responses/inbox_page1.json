@@ -1,0 +1,286 @@
+{
+ "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users('user%40example.com')/mailFolders('inbox')/messages",
+ "value": [
+  {
+   "@odata.etag": "W/\"CQAAAB19\"",
+   "id": "AAMkAGI2-msg-019",
+   "changeKey": "CQAAAB19",
+   "receivedDateTime": "2026-11-02T19:00:00Z",
+   "subject": "Test message 19",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB18\"",
+   "id": "AAMkAGI2-msg-018",
+   "changeKey": "CQAAAB18",
+   "receivedDateTime": "2026-11-02T18:00:00Z",
+   "subject": "Test message 18",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB17\"",
+   "id": "AAMkAGI2-msg-017",
+   "changeKey": "CQAAAB17",
+   "receivedDateTime": "2026-11-02T17:00:00Z",
+   "subject": "Test message 17",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB16\"",
+   "id": "AAMkAGI2-msg-016",
+   "changeKey": "CQAAAB16",
+   "receivedDateTime": "2026-11-02T16:00:00Z",
+   "subject": "Test message 16",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB15\"",
+   "id": "AAMkAGI2-msg-015",
+   "changeKey": "CQAAAB15",
+   "receivedDateTime": "2026-11-02T15:00:00Z",
+   "subject": "Test message 15",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB14\"",
+   "id": "AAMkAGI2-msg-014",
+   "changeKey": "CQAAAB14",
+   "receivedDateTime": "2026-11-02T14:00:00Z",
+   "subject": "Test message 14",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB13\"",
+   "id": "AAMkAGI2-msg-013",
+   "changeKey": "CQAAAB13",
+   "receivedDateTime": "2026-11-02T13:00:00Z",
+   "subject": "Test message 13",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB12\"",
+   "id": "AAMkAGI2-msg-012",
+   "changeKey": "CQAAAB12",
+   "receivedDateTime": "2026-11-02T12:00:00Z",
+   "subject": "Test message 12",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB11\"",
+   "id": "AAMkAGI2-msg-011",
+   "changeKey": "CQAAAB11",
+   "receivedDateTime": "2026-11-02T11:00:00Z",
+   "subject": "Test message 11",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB10\"",
+   "id": "AAMkAGI2-msg-010",
+   "changeKey": "CQAAAB10",
+   "receivedDateTime": "2026-11-02T10:00:00Z",
+   "subject": "Test message 10",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB9\"",
+   "id": "AAMkAGI2-msg-009",
+   "changeKey": "CQAAAB9",
+   "receivedDateTime": "2026-11-01T19:00:00Z",
+   "subject": "Test message 9",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB8\"",
+   "id": "AAMkAGI2-msg-008",
+   "changeKey": "CQAAAB8",
+   "receivedDateTime": "2026-11-01T18:00:00Z",
+   "subject": "Test message 8",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB7\"",
+   "id": "AAMkAGI2-msg-007",
+   "changeKey": "CQAAAB7",
+   "receivedDateTime": "2026-11-01T17:00:00Z",
+   "subject": "Test message 7",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB6\"",
+   "id": "AAMkAGI2-msg-006",
+   "changeKey": "CQAAAB6",
+   "receivedDateTime": "2026-11-01T16:00:00Z",
+   "subject": "Test message 6",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB5\"",
+   "id": "AAMkAGI2-msg-005",
+   "changeKey": "CQAAAB5",
+   "receivedDateTime": "2026-11-01T15:00:00Z",
+   "subject": "Test message 5",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB4\"",
+   "id": "AAMkAGI2-msg-004",
+   "changeKey": "CQAAAB4",
+   "receivedDateTime": "2026-11-01T14:00:00Z",
+   "subject": "Test message 4",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB3\"",
+   "id": "AAMkAGI2-msg-003",
+   "changeKey": "CQAAAB3",
+   "receivedDateTime": "2026-11-01T13:00:00Z",
+   "subject": "Test message 3",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB2\"",
+   "id": "AAMkAGI2-msg-002",
+   "changeKey": "CQAAAB2",
+   "receivedDateTime": "2026-11-01T12:00:00Z",
+   "subject": "Test message 2",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB1\"",
+   "id": "AAMkAGI2-msg-001",
+   "changeKey": "CQAAAB1",
+   "receivedDateTime": "2026-11-01T11:00:00Z",
+   "subject": "Test message 1",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  },
+  {
+   "@odata.etag": "W/\"CQAAAB0\"",
+   "id": "AAMkAGI2-msg-000",
+   "changeKey": "CQAAAB0",
+   "receivedDateTime": "2026-11-01T10:00:00Z",
+   "subject": "Test message 0",
+   "isRead": false,
+   "from": {
+    "emailAddress": {
+     "name": "Sender",
+     "address": "sender@example.com"
+    }
+   }
+  }
+ ],
+ "@odata.nextLink": "https://graph.microsoft.com/v1.0/users/user@example.com/mailFolders/inbox/messages?%24top=20&%24skip=20"
+}

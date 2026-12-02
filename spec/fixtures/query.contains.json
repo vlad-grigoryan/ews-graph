@@ -1,0 +1,55 @@
+{
+  "id": "query.contains",
+  "op": "messages.list",
+  "description": "subject__contains matches case, as EWS (ContainmentComparison=Exact): Graph's contains() ignores case, so the items that differ in case are dropped after Graph's answer.",
+  "call": {
+    "filter": [
+      [
+        "subject",
+        "contains",
+        "Box"
+      ]
+    ],
+    "terminal": "values_list",
+    "terminal_args": [
+      "subject"
+    ],
+    "flat": true
+  },
+  "responses": [
+    {
+      "json": {
+        "value": [
+          {
+            "id": "m1",
+            "subject": "Inbox tidy-up"
+          },
+          {
+            "id": "m2",
+            "subject": "Box delivery"
+          },
+          {
+            "id": "m3",
+            "subject": "BOX"
+          }
+        ]
+      }
+    }
+  ],
+  "expect_requests": [
+    {
+      "method": "GET",
+      "path": "/users/{mailbox}/mailFolders/inbox/messages",
+      "query": {
+        "$filter": "contains(subject,'Box')",
+        "$select": "subject,changeKey",
+        "$top": "100"
+      }
+    }
+  ],
+  "expect_result": {
+    "value": [
+      "Box delivery"
+    ]
+  }
+}

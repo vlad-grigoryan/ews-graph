@@ -1,0 +1,36 @@
+{
+  "id": "query.sender",
+  "op": "messages.list",
+  "call": {
+    "filter": [
+      [
+        "sender",
+        "exact",
+        "a@example.com"
+      ]
+    ]
+  },
+  "responses": [
+    {
+      "json": {
+        "value": []
+      }
+    }
+  ],
+  "expect_requests": [
+    {
+      "method": "GET",
+      "path": "/users/{mailbox}/mailFolders/inbox/messages",
+      "query": {
+        "$filter": "sender/emailAddress/address eq 'a@example.com'",
+        "$top": "100"
+      },
+      "query_ignore": [
+        "$select"
+      ]
+    }
+  ],
+  "expect_result": {
+    "count": 0
+  }
+}

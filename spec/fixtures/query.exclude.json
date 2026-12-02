@@ -1,0 +1,37 @@
+{
+  "id": "query.exclude",
+  "op": "messages.list",
+  "description": "exclude(): not(...) in $filter.",
+  "call": {
+    "exclude": [
+      [
+        "subject",
+        "exact",
+        "x"
+      ]
+    ]
+  },
+  "responses": [
+    {
+      "json": {
+        "value": []
+      }
+    }
+  ],
+  "expect_requests": [
+    {
+      "method": "GET",
+      "path": "/users/{mailbox}/mailFolders/inbox/messages",
+      "query": {
+        "$filter": "not(subject eq 'x')",
+        "$top": "100"
+      },
+      "query_ignore": [
+        "$select"
+      ]
+    }
+  ],
+  "expect_result": {
+    "count": 0
+  }
+}

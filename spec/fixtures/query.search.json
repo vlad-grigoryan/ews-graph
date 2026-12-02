@@ -1,0 +1,62 @@
+{
+  "id": "query.search",
+  "op": "messages.list",
+  "description": "filter(\"query string\") is Graph's $search. Graph refuses $orderby and $skip next to $search, so order_by() and the slice are applied after Graph's answer, as EWS sorts: the subject without its RE:/FW: prefix, ignoring case; ties oldest first when the first field is ascending (Graph returns newest first).",
+  "call": {
+    "search": "subject:\"budget\" OR from:bob",
+    "order_by": [
+      "subject"
+    ],
+    "slice": [
+      0,
+      3
+    ],
+    "terminal": "values_list",
+    "terminal_args": [
+      "subject"
+    ],
+    "flat": true
+  },
+  "responses": [
+    {
+      "json": {
+        "value": [
+          {
+            "id": "m1",
+            "subject": "RE: budget"
+          },
+          {
+            "id": "m2",
+            "subject": "Zoo trip"
+          },
+          {
+            "id": "m3",
+            "subject": "Budget"
+          },
+          {
+            "id": "m4",
+            "subject": "agenda"
+          }
+        ]
+      }
+    }
+  ],
+  "expect_requests": [
+    {
+      "method": "GET",
+      "path": "/users/{mailbox}/mailFolders/inbox/messages",
+      "query": {
+        "$search": "\"subject:\\\"budget\\\" OR from:bob\"",
+        "$select": "subject,changeKey",
+        "$top": "100"
+      }
+    }
+  ],
+  "expect_result": {
+    "value": [
+      "agenda",
+      "Budget",
+      "RE: budget"
+    ]
+  }
+}

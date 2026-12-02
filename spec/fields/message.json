@@ -1,0 +1,319 @@
+{
+  "model": "Message",
+  "graph_type": "microsoft.graph.message",
+  "fields": [
+    {
+      "name": "subject",
+      "graph": "subject",
+      "type": "str",
+      "filter_path": "subject",
+      "sortable": true,
+      "read_only": false
+    },
+    {
+      "name": "body",
+      "graph": "body",
+      "type": "body",
+      "filter_path": "body/content",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "categories",
+      "graph": "categories",
+      "type": "strings",
+      "filter_path": "categories",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "importance",
+      "graph": "importance",
+      "type": "importance",
+      "filter_path": "importance",
+      "sortable": true,
+      "read_only": false
+    },
+    {
+      "name": "datetime_created",
+      "graph": "createdDateTime",
+      "type": "datetime",
+      "filter_path": "createdDateTime",
+      "sortable": true,
+      "read_only": true,
+      "order_floor": "1601-01-01T00:00:00Z"
+    },
+    {
+      "name": "last_modified_time",
+      "graph": "lastModifiedDateTime",
+      "type": "datetime",
+      "filter_path": "lastModifiedDateTime",
+      "sortable": true,
+      "read_only": true,
+      "order_floor": "1601-01-01T00:00:00Z"
+    },
+    {
+      "name": "has_attachments",
+      "graph": "hasAttachments",
+      "type": "bool",
+      "filter_path": "hasAttachments",
+      "sortable": true,
+      "read_only": true
+    },
+    {
+      "name": "conversation_id",
+      "graph": "conversationId",
+      "type": "conversation_id",
+      "filter_path": "conversationId",
+      "sortable": false,
+      "read_only": true
+    },
+    {
+      "name": "author",
+      "graph": "from",
+      "type": "mailbox",
+      "filter_path": "from/emailAddress/address",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "sender",
+      "graph": "sender",
+      "type": "mailbox",
+      "filter_path": "sender/emailAddress/address",
+      "sortable": false,
+      "read_only": true
+    },
+    {
+      "name": "to_recipients",
+      "graph": "toRecipients",
+      "type": "mailboxes",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "cc_recipients",
+      "graph": "ccRecipients",
+      "type": "mailboxes",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "bcc_recipients",
+      "graph": "bccRecipients",
+      "type": "mailboxes",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "reply_to",
+      "graph": "replyTo",
+      "type": "mailboxes",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "is_read",
+      "graph": "isRead",
+      "type": "bool",
+      "filter_path": "isRead",
+      "sortable": true,
+      "read_only": false
+    },
+    {
+      "name": "is_draft",
+      "graph": "isDraft",
+      "type": "bool",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": true
+    },
+    {
+      "name": "datetime_received",
+      "graph": "receivedDateTime",
+      "type": "datetime",
+      "filter_path": "receivedDateTime",
+      "sortable": true,
+      "read_only": true,
+      "order_floor": "1601-01-01T00:00:00Z"
+    },
+    {
+      "name": "datetime_sent",
+      "graph": "sentDateTime",
+      "type": "datetime",
+      "filter_path": "sentDateTime",
+      "sortable": true,
+      "read_only": true
+    },
+    {
+      "name": "message_id",
+      "graph": "internetMessageId",
+      "type": "str",
+      "filter_path": "internetMessageId",
+      "sortable": false,
+      "read_only": false
+    },
+    {
+      "name": "parent_folder_id",
+      "graph": "parentFolderId",
+      "type": "parent_folder_id",
+      "filter_path": "parentFolderId",
+      "sortable": false,
+      "read_only": true
+    },
+    {
+      "name": "web_client_read_form_query_string",
+      "graph": "webLink",
+      "type": "str",
+      "filter_path": null,
+      "sortable": false,
+      "read_only": true
+    }
+  ],
+  "unsupported": [
+    {
+      "name": "mime_content",
+      "reason": "Graph has no MIME property to filter on: the MIME of a message is GET /messages/{id}/$value, read on first access of item.mime_content (only('mime_content') takes it). ewsgraph does not create messages from MIME yet.",
+      "replacement": "item.mime_content, read per message (one GET .../$value each): Graph has no MIME property to select"
+    },
+    {
+      "name": "attachments",
+      "reason": "Graph cannot filter or sort on attachments. Reading them works: item.attachments and only('attachments') (GET .../attachments on first access).",
+      "graph": "attachments"
+    },
+    {
+      "name": "item_class",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "size",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "in_reply_to",
+      "reason": "Graph has no property for it and cannot filter or sort on it. Reading it works: item.in_reply_to (the MAPI property, read on access)."
+    },
+    {
+      "name": "is_submitted",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "is_from_me",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "is_resend",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "is_unmodified",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "response_objects",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "reminder_due_by",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "display_cc",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "display_to",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "culture",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "effective_rights",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "last_modified_name",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "is_associated",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "web_client_edit_form_query_string",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "conversation_index",
+      "reason": "This field is not mapped by the v0.1 item model.",
+      "graph": "conversationIndex"
+    },
+    {
+      "name": "conversation_topic",
+      "reason": "Graph has no property for it and cannot filter or sort on it. Reading it works: item.conversation_topic (the MAPI property, read on access)."
+    },
+    {
+      "name": "is_response_requested",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "references",
+      "reason": "Graph has no property for it and cannot filter or sort on it. Reading it works: item.references (the MAPI property, read on access)."
+    },
+    {
+      "name": "received_by",
+      "reason": "Graph has no property for it and cannot filter or sort on it. Reading it works: item.received_by (MAPI PR_RECEIVED_BY_SMTP_ADDRESS through singleValueExtendedProperties, read on access)."
+    },
+    {
+      "name": "received_representing",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "reminder_message_data",
+      "reason": "Not available as an equivalent v0.1 Graph property."
+    },
+    {
+      "name": "sensitivity",
+      "reason": "Graph v1.0 messages have no sensitivity property (Graph answers HTTP 400, checked on a tenant 14.11.2026); events have one (CalendarItem.sensitivity)."
+    },
+    {
+      "name": "text_body",
+      "reason": "Graph cannot filter or sort on the text body. Reading it works: item.text_body and only('text_body') fetch it with Prefer: outlook.body-content-type=\"text\" (one $batch per 20 items of a query).",
+      "replacement": "item.text_body to read it; filter on body (body__contains=...) to search the body"
+    },
+    {
+      "name": "headers",
+      "reason": "Graph cannot filter or sort on internet headers. Reading them works: item.headers and only('headers') (internetMessageHeaders).",
+      "graph": "internetMessageHeaders"
+    },
+    {
+      "name": "reminder_is_set",
+      "reason": "This field is not mapped by the v0.1 item model."
+    },
+    {
+      "name": "reminder_minutes_before_start",
+      "reason": "This field is not mapped by the v0.1 item model."
+    },
+    {
+      "name": "unique_body",
+      "reason": "Graph cannot filter or sort on it. Reading it works: item.unique_body and only('unique_body') (uniqueBody).",
+      "graph": "uniqueBody"
+    },
+    {
+      "name": "is_read_receipt_requested",
+      "reason": "This field is not mapped by the v0.1 item model.",
+      "graph": "isReadReceiptRequested"
+    },
+    {
+      "name": "is_delivery_receipt_requested",
+      "reason": "This field is not mapped by the v0.1 item model.",
+      "graph": "isDeliveryReceiptRequested"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "query.slice",
+  "op": "messages.list",
+  "call": {
+    "slice": [
+      2,
+      5
+    ]
+  },
+  "responses": [
+    {
+      "json": {
+        "value": []
+      }
+    }
+  ],
+  "expect_requests": [
+    {
+      "method": "GET",
+      "path": "/users/{mailbox}/mailFolders/inbox/messages",
+      "query": {
+        "$skip": "2",
+        "$top": "3"
+      },
+      "query_ignore": [
+        "$select"
+      ]
+    }
+  ],
+  "expect_result": {
+    "count": 0
+  }
+}

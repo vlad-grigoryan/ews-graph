@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ewsgraph operation record (one file per operation in spec/operations/)",
+  "type": "object",
+  "required": ["id", "ews", "exchangelib", "graph", "permissions", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z]+(\\.[a-z_]+)+$"},
+    "ews": {"type": "string"},
+    "exchangelib": {"type": "string"},
+    "ews_js": {"type": "string"},
+    "graph": {
+      "type": "object",
+      "required": ["method", "path"],
+      "additionalProperties": false,
+      "properties": {
+        "method": {"enum": ["GET", "POST", "PATCH", "PUT", "DELETE"]},
+        "path": {"type": "string"},
+        "body": {},
+        "query": {"type": "object"}
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "application": {"type": "array", "items": {"type": "string"}},
+        "delegated": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "py": {"enum": ["v0.1", "v0.2", "later", "planned", "never"]},
+        "js": {"enum": ["v0.1", "v0.2", "later", "planned", "never"]}
+      }
+    },
+    "notes": {"type": "string"}
+  }
+}
