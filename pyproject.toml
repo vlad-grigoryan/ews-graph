@@ -36,7 +36,11 @@ dev = ["pytest>=8", "jsonschema>=4.21", "ruff>=0.5", "cryptography>=42"]
 live = ["exchangelib>=5.6"]
 
 [project.urls]
-Homepage = "https://sdsoftware.io/"
+Homepage = "https://sdsoftware.io/ewsgraph/"
+Documentation = "https://sdsoftware.io/guides/exchangelib-to-microsoft-graph/"
+Source = "https://github.com/vlad-grigoryan/ews-graph"
+Issues = "https://github.com/vlad-grigoryan/ews-graph/issues"
+Changelog = "https://github.com/vlad-grigoryan/ews-graph/blob/main/CHANGELOG.md"
 
 [project.scripts]
 ewsgraph = "ewsgraph.cli:main"

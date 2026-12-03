@@ -109,6 +109,13 @@ Exchange servers on premises (NTLM, basic auth, client certificates).
   `send_meeting_invitations=SEND_ONLY_TO_ALL` or `SEND_TO_ALL_AND_SAVE_COPY` (the default raises
   before anything is written).
 
+## Guides
+
+- [Migrate exchangelib to Microsoft Graph, step by step](https://sdsoftware.io/guides/exchangelib-to-microsoft-graph/)
+- [exchangelib and the EWS retirement in Exchange Online](https://sdsoftware.io/guides/exchangelib-ews-retirement/)
+- [full_access_as_app to Microsoft Graph permissions](https://sdsoftware.io/guides/exchangelib-graph-permissions/)
+- [exchangelib vs Microsoft Graph: what changes for your code](https://sdsoftware.io/guides/exchangelib-vs-microsoft-graph/)
+
 ## License
 
 ewsgraph is source-available, not open source: it is licensed under the PolyForm Noncommercial License
