@@ -15,6 +15,7 @@ so CalendarItem has no mime_content.
 
 from __future__ import annotations
 
+from .. import _download
 from .._ids import path_id
 from ..contracts import GraphRequest
 from ..errors import ErrorAccessDenied, EwsGraphError, UnsupportedFeature
@@ -57,8 +58,9 @@ class MimeContentMixin:
         if account is None:
             raise ValueError(f"{type(self).__name__} must have an account to read its MIME content")
         path = f"{account.mailbox_path}/messages/{path_id(self.id)}/$value"
+        request = GraphRequest("GET", path, mailbox=account.primary_smtp_address)
         try:
-            response = account.transport.send(GraphRequest("GET", path, mailbox=account.primary_smtp_address))
+            response = _download.fetch(lambda: account.transport.send(request), "the MIME of a message")
         except ErrorAccessDenied as exc:
             raise missing_permission(exc, "Mail.Read", account) from exc
         if response.json is not None:

@@ -136,6 +136,11 @@ class TransportError(EWSError):
     outcome_unknown: bool = False
 
 
+class IncompleteDownloadError(TransportError):
+    """Graph answered 200 to a raw download (GET .../$value) but cut the content short and ended it
+    with its own error object, on every attempt. ewsgraph-only: EWS has no such failure."""
+
+
 class ResponseMessageError(TransportError):
     """An error answer from the server (exchangelib's base of every EWS response code)."""
 

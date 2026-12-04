@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Attachment content and MIME downloads (`GET .../$value`) no longer return wrong bytes when Graph
+  cuts the body short and ends it with its own error object, which happened once to a 10 MB
+  attachment on our test tenant (HTTP 200, the first 1.9 MB of the file, then the error). The
+  download is repeated, three times at most. A file attachment then reads its `contentBytes`
+  instead; MIME raises `IncompleteDownloadError`, a `TransportError`.
+
 ## 0.1.1 (2 December 2026)
 
 - The commercial license is now sold through Polar (https://polar.sh) as merchant of record, since

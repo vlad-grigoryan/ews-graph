@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from typing import Any
 
+from .. import _download
 from .._ids import path_id
 from .._redaction import redact_url_queries
 from ..contracts import GraphRequest, GraphResponse
@@ -147,13 +148,15 @@ def get_json(item: Any, attachment_id: str, params: dict[str, str] | None = None
 EXPAND_ITEM = "microsoft.graph.itemattachment/item"
 
 
-def get_value(item: Any, attachment_id: str) -> GraphResponse:
+def get_value(item: Any, attachment_id: str, *, what: str = "an attachment") -> GraphResponse:
     """Raw bytes of a file attachment: GET .../attachments/{id}/$value.
 
     For an itemAttachment Graph answers with the attached item as text: a message's MIME, an event's
     iCalendar, a contact's vCard (checked on a tenant 12.11.2026).
+    Repeated when Graph cuts the body short (`_download`); IncompleteDownloadError if it keeps doing so.
     """
-    return send(item, "GET", attachment_path(item, attachment_id) + "/$value", permission=READ)
+    path = attachment_path(item, attachment_id) + "/$value"
+    return _download.fetch(lambda: send(item, "GET", path, permission=READ), what)
 
 
 def delete(item: Any, attachment_id: str) -> None:

@@ -21,7 +21,7 @@ import io
 from collections.abc import Mapping
 from typing import Any
 
-from ..errors import EwsGraphError, UnsupportedFeature, UnsupportedField
+from ..errors import EwsGraphError, IncompleteDownloadError, UnsupportedFeature, UnsupportedField
 from ..fields import EWSDateTime
 from . import _api
 
@@ -312,11 +312,16 @@ class FileAttachment(Attachment):
         """GET .../attachments/{id}/$value (raw bytes, no base64 inflation).
 
         If the transport parsed the body as JSON (an attachment whose own type is JSON), the raw
-        bytes are gone, so the entity is fetched instead and its contentBytes decoded.
+        bytes are gone, so the entity is fetched instead and its contentBytes decoded. The same when
+        Graph kept cutting the download short (`_download`): base64 inside JSON cannot be cut and
+        still parse, and a file that really ends with a Graph error object comes back whole.
         """
         parent = self._saved_parent()
-        response = _api.get_value(parent, self.attachment_id)
-        if response.json is None:
+        try:
+            response = _api.get_value(parent, self.attachment_id, what=f"attachment {self.name!r}")
+        except IncompleteDownloadError:
+            response = None
+        if response is not None and response.json is None:
             return bytes(response.content or b"")
         content = self._load_entity(parent)
         if content is None:
@@ -443,7 +448,7 @@ class ItemAttachment(Attachment):
 
     def _mime(self) -> bytes:
         """The attached item as Graph renders it: GET .../attachments/{id}/$value (a message: MIME)."""
-        response = _api.get_value(self._saved_parent(), self.attachment_id)
+        response = _api.get_value(self._saved_parent(), self.attachment_id, what=f"attachment {self.name!r}")
         if response.json is not None:
             raise EwsGraphError(f"Graph returned JSON, not MIME, for the item in attachment {self.name!r}")
         return bytes(response.content or b"")
