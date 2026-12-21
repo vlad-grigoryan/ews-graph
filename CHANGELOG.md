@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 (21 December 2026)
+
+- Reduced scanner false positives for unrelated email addresses and IMAP or COM clients.
+- Added a regression test for both ambiguous attributes.
+
 ## 0.2.1 (21 December 2026)
 
 - The scanner now reports imports such as `ServiceAccount` that are missing from both ewsgraph

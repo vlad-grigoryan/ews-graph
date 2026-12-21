@@ -36,7 +36,7 @@ Python 3.10 to 3.13. Dependencies: httpx, msal, tzlocal.
 In a separate environment, install the scan extra and point the scanner at a Python file or directory.
 
 ```sh
-pip install "ewsgraph[scan]>=0.2.1"
+pip install "ewsgraph[scan]>=0.2.2"
 ewsgraph scan /path/to/project
 ```
 
