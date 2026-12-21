@@ -30,6 +30,25 @@ pip install ewsgraph
 
 Python 3.10 to 3.13. Dependencies: httpx, msal, tzlocal.
 
+## Check a project before migration
+
+In a separate environment, install the scan extra and point the scanner at a Python file or directory.
+
+```sh
+pip install "ewsgraph[scan]>=0.2.0"
+ewsgraph scan /path/to/project
+```
+
+The scanner parses local Python files without running them or connecting to a mailbox. It checks
+imports, attribute names, constructor arguments and query fields. It skips hidden directories,
+common environment and build folders, and symlinks. Tests are included. Use `--json` for file and
+line references in a script. The scan extra installs exchangelib for API comparison.
+
+Exit code 0 means no potential issues were detected, 1 means review the findings, and 2 means the
+scan was incomplete or found no direct exchangelib imports. Name matches can refer to unrelated
+objects. Dynamic imports and runtime behavior need manual testing. Check Graph permissions and
+compare a read-only operation on a test mailbox before switching production traffic.
+
 ## What works
 
 | Area | exchangelib API |

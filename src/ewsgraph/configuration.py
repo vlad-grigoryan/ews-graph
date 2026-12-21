@@ -8,6 +8,7 @@ import weakref
 from typing import Any
 
 from .contracts import MAX_CONCURRENT_PER_MAILBOX, Transport
+from .version import Version as Version
 
 # Configurations whose HTTP transport ewsgraph created (not one passed in), for close_connections().
 _OPEN: weakref.WeakSet[Configuration] = weakref.WeakSet()

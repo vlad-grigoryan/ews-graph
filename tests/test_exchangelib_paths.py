@@ -15,6 +15,7 @@ from ewsgraph import errors
 from ewsgraph.fields import EWSTimeZone
 
 PATHS = {
+    "ewsgraph.configuration": ["Version"],
     "ewsgraph.credentials": [
         "OAuth2Credentials",
         "OAuth2AuthorizationCodeCredentials",

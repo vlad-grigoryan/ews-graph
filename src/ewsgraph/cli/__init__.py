@@ -12,6 +12,7 @@ import importlib
 import sys
 
 SUBCOMMANDS = {
+    "scan": "ewsgraph.cli.scan",
     "doctor": "ewsgraph.cli.doctor",  # stream DR
     "activate": "ewsgraph.licensing.cli",  # stream C6
 }

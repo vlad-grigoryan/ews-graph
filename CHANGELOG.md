@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 (21 December 2026)
+
+- Added the optional scan extra and `ewsgraph scan PATH` to review local Python code for
+  potential migration issues. The scanner reports locations and supports JSON output.
+- Exposed `Version` from `ewsgraph.configuration` for applications that import it there.
+
 ## 0.1.2 (4 December 2026)
 
 - Attachment content and MIME downloads (`GET .../$value`) no longer return wrong bytes when Graph
