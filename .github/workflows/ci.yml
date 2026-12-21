@@ -32,3 +32,25 @@ jobs:
           /tmp/wheel-env/bin/pip install dist/*.whl
           cd /tmp && /tmp/wheel-env/bin/python -c "import ewsgraph, importlib.metadata as m; assert m.version('ewsgraph') == ewsgraph.__version__; from ewsgraph.items import Message; assert Message.default_select()"
           /tmp/wheel-env/bin/ewsgraph --help
+  scanner-action:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: echo 'from exchangelib import ServiceAccount' > legacy.py
+      - uses: ./
+        id: example
+        with:
+          path: legacy.py
+      - env:
+          RESULT: ${{ steps.example.outputs.exit-code }}
+          REPORT: ${{ steps.example.outputs.report }}
+        run: |
+          test "$RESULT" = 1
+          jq -e '.findings[0].name == "exchangelib.ServiceAccount"' "$REPORT"

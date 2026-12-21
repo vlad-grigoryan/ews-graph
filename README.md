@@ -50,6 +50,38 @@ scan was incomplete or found no direct exchangelib imports. Name matches can ref
 objects. Dynamic imports and runtime behavior need manual testing. Check Graph permissions and
 compare a read-only operation on a test mailbox before switching production traffic.
 
+### GitHub Actions
+
+[Read the 100-file study](docs/research/exchangelib-100.md) or try the EWS Migration
+Scanner in a Linux job with Python 3.12. For production, replace the ref below
+with the full reviewed commit SHA. Use a checkout with read-only permissions.
+
+```yaml
+permissions:
+  contents: read
+jobs:
+  migration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: vlad-grigoryan/ews-graph@main
+        id: ews
+        with:
+          path: .
+          fail-on-findings: "false"
+```
+
+The action installs ewsgraph 0.2.1 and exchangelib 5.6.1 from PyPI into a temporary
+virtual environment. It writes counts to the job summary. Output `exit-code` is
+the scanner status. Output `report` is a runner-local JSON path that may include
+filenames. The action uploads nothing. Status 1 fails the job only in strict mode,
+while status 2 always fails. Commercial use requires a [license](docs/COMMERCIAL_LICENSE.md).
+
 ## What works
 
 | Area | exchangelib API |

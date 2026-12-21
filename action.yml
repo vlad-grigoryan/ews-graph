@@ -1,0 +1,35 @@
+name: EWS Migration Scanner
+description: Check Python exchangelib imports and queries before moving to Microsoft Graph
+branding:
+  icon: search
+  color: orange
+inputs:
+  path:
+    description: Python file or directory relative to the checkout
+    default: "."
+  fail-on-findings:
+    description: Set to true to fail on potential issues. Incomplete scans always fail.
+    default: "false"
+outputs:
+  exit-code:
+    description: Scanner status (0 clear, 1 review, 2 incomplete)
+    value: ${{ steps.scan.outputs.exit-code }}
+  report:
+    description: Absolute path to the JSON report on this runner
+    value: ${{ steps.scan.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - id: scan
+      name: Scan local Python sources
+      shell: bash
+      working-directory: ${{ runner.temp }}
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        FAIL_ON_FINDINGS: ${{ inputs.fail-on-findings }}
+      run: |
+        set -euo pipefail
+        work=$(mktemp -d "$RUNNER_TEMP/ewsgraph.XXXXXXXX")
+        python -I -m venv "$work/env"
+        "$work/env/bin/python" -I -m pip install --disable-pip-version-check "ewsgraph[scan]==0.2.1" "exchangelib==5.6.1"
+        "$work/env/bin/python" -I "$GITHUB_ACTION_PATH/tools/action/run.py" "$work"
