@@ -32,6 +32,7 @@ Python 3.10 to 3.13. Dependencies: httpx, msal, tzlocal.
 
 ## Check a project before migration
 
+[Try the scanner demo and installation guide](https://sdsoftware.io/ewsgraph/scanner/).
 In a separate environment, install the scan extra and point the scanner at a Python file or directory.
 
 ```sh

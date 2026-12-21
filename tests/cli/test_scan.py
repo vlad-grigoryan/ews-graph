@@ -79,3 +79,21 @@ def test_folder_and_pathlib_parts(tmp_path, capsys):
     )
     assert main(["scan", str(path), "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["findings"] == []
+
+
+def test_unrelated_email_address_and_imap_client(tmp_path, capsys):
+    pytest.importorskip("exchangelib")
+    path = tmp_path / "mail.py"
+    path.write_text(
+        "from exchangelib import Account, OAuth2LegacyCredentials\n"
+        "def imap(self, address):\n"
+        "    return address.domain, self.conn.client.authenticate('XOAUTH2')\n"
+        "def ews(account, credentials):\n"
+        "    return account.domain, credentials.client\n"
+    )
+    assert main(["scan", str(path), "--json"]) == 1
+    findings = json.loads(capsys.readouterr().out)["findings"]
+    assert {f["name"]: f["where"] for f in findings} == {
+        "domain": ["mail.py:5"],
+        "client": ["mail.py:5"],
+    }

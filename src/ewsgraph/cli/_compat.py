@@ -42,6 +42,7 @@ RECEIVERS = {
     "BaseProtocol": None,
     "OAuth2Credentials": re.compile(r"cred", re.IGNORECASE),
     "OAuth2AuthorizationCodeCredentials": re.compile(r"cred", re.IGNORECASE),
+    "OAuth2LegacyCredentials": re.compile(r"cred", re.IGNORECASE),
 }
 EXTRA_PROPERTIES = {
     "Mailbox",
@@ -478,6 +479,10 @@ class Checker:
             return
         receiver = ast.unparse(base)
         for problem, detail, target in problems:
+            # The standard email Address.domain is unrelated to an Exchange account.
+            if node.attr == "domain" and target.__name__ == "Account":
+                if not re.search(r"account|\bacct\b|\.inbox|\.mailbox", receiver, re.IGNORECASE):
+                    continue
             hint = RECEIVERS.get(target.__name__, MISSING)
             if hint is None or (hint is not MISSING and not hint.search(receiver)):
                 continue
