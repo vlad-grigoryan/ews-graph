@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 (21 December 2026)
+
+- The scanner now reports imports such as `ServiceAccount` that are missing from both ewsgraph
+  and the installed exchangelib. Check the original dependency version when reviewing these findings.
+- Mail folders now expose `parts`, a list from the message folder root through the current folder.
+  The string returned by `absolute` still includes the additional `/root` prefix.
+
 ## 0.2.0 (21 December 2026)
 
 - Added the optional scan extra and `ewsgraph scan PATH` to review local Python code for

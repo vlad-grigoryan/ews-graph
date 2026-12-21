@@ -85,6 +85,13 @@ def test_walk_links_parents_and_counts_without_more_requests(account, transport)
     assert found["2026"].parent is found["Projects"] and found["Projects"].parent is found["Inbox"]
     assert found["Projects"].child_folder_count == 2 and found["Inbox"].id == "inbox/id"
     assert found["archive"].absolute == "/root/Top of Information Store/Inbox/Projects/archive"
+    top = account.msg_folder_root
+    assert top.parts == [top]
+    parts = found["archive"].parts
+    assert parts == [top, found["Inbox"], found["Projects"], found["archive"]]
+    assert [f.name for f in parts[len(top.parts):]] == ["Inbox", "Projects", "archive"]
+    parts.clear()
+    assert found["archive"].parts[-1] is found["archive"]
     assert len(transport.requests) == sent
 
 
@@ -208,6 +215,7 @@ def test_absolute_of_well_known_folders(account, transport):
     transport.add(row("inbox-id", "Inbox"))  # account.inbox metadata
     transport.add(ROOT)  # account.root metadata (its id and name)
     assert account.inbox.absolute == "/root/Top of Information Store/Inbox"
+    assert account.inbox.parts == [account.root, account.inbox]
     assert account.root.absolute == "/root/Top of Information Store"
     assert len(transport.requests) == 2
 

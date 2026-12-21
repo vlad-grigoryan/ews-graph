@@ -35,14 +35,15 @@ Python 3.10 to 3.13. Dependencies: httpx, msal, tzlocal.
 In a separate environment, install the scan extra and point the scanner at a Python file or directory.
 
 ```sh
-pip install "ewsgraph[scan]>=0.2.0"
+pip install "ewsgraph[scan]>=0.2.1"
 ewsgraph scan /path/to/project
 ```
 
 The scanner parses local Python files without running them or connecting to a mailbox. It checks
 imports, attribute names, constructor arguments and query fields. It skips hidden directories,
 common environment and build folders, and symlinks. Tests are included. Use `--json` for file and
-line references in a script. The scan extra installs exchangelib for API comparison.
+line references in a script. The scan extra installs exchangelib for API comparison. If an import
+is missing from both libraries, check the version your application uses and the import path.
 
 Exit code 0 means no potential issues were detected, 1 means review the findings, and 2 means the
 scan was incomplete or found no direct exchangelib imports. Name matches can refer to unrelated
@@ -54,7 +55,7 @@ compare a read-only operation on a test mailbox before switching production traf
 | Area | exchangelib API |
 | --- | --- |
 | Sign-in | `OAuth2Credentials` (client secret or certificate), `OAuth2AuthorizationCodeCredentials`, `OAuth2LegacyCredentials`, `O365InteractiveConfiguration`; `DELEGATE` / `IMPERSONATION` |
-| Folders | `account.inbox`, `.sent`, `.drafts`, `.trash`, `.junk`, `.root`, `.msg_folder_root`; `folder / "Name"`, `.children`, `.walk()`, `.glob()`, `.tree()`, `.absolute`; `Folder(...).save()`, `.move()`, `.delete()`; `SingleFolderQuerySet`, `FolderCollection.find_folders()`; `isinstance(folder, Inbox)` and the other folder classes |
+| Folders | `account.inbox`, `.sent`, `.drafts`, `.trash`, `.junk`, `.root`, `.msg_folder_root`; `folder / "Name"`, `.children`, `.walk()`, `.glob()`, `.tree()`, `.parts`, `.absolute`; `Folder(...).save()`, `.move()`, `.delete()`; `SingleFolderQuerySet`, `FolderCollection.find_folders()`; `isinstance(folder, Inbox)` and the other folder classes |
 | Queries | `filter()` with every lookup (`exact`, `iexact`, `contains`, `icontains`, `startswith`, `in`, `range`, `gt`..., `not`, `exists`), `exclude()`, `Q` with `&` `\|` `~`, `order_by()`, `only()`, `values()`, `values_list()`, slices, `count()`, `exists()`, `get()`, query strings (`filter("subject:report")`) |
 | Messages | `send()`, `send_and_save()`, drafts, `reply()`, `reply_all()`, `forward()`, `move()`, `copy()`, `delete()`, `soft_delete()`, `move_to_trash()`, `refresh()`; `HTMLBody`; `FileAttachment` (large files through upload sessions) and `ItemAttachment`; `mime_content`, `text_body`, `unique_body`, `headers`, `received_by`, `in_reply_to`, `references`, `conversation_id` |
 | Calendar | `CalendarItem` create, read, update, delete; `calendar.view()`; recurring series with modified and deleted occurrences; accept / decline / tentative; other calendars; attachments; `uid`, `sensitivity`, `resources`; `account.protocol.get_free_busy_info()`; rooms (`get_roomlists()`, `get_rooms()`) |
@@ -101,8 +102,8 @@ Exchange servers on premises (NTLM, basic auth, client certificates).
   rules, tasks (64 steps). Live tests write, send, move and
   delete on the tenant and clean up after themselves.
 - A corpus of 46 public projects that use exchangelib with OAuth (GitHub search, November 2026):
-  35 of 45 use only what ewsgraph has, with the import changed. The check reads their code; it does
-  not run it (`tools/corpus/README.md`).
+  34 of 45 passed the static review. One further project contained a syntax error and was excluded.
+  The review includes old imports missing from both libraries. See `tools/corpus/README.md`.
 - 1390+ offline tests on Python 3.10 to 3.13.
 
 ## Differences you may notice

@@ -43,17 +43,22 @@ Attributes are matched by name, without types, so `sock.close()` and `Path.resol
 A project passes when no match is confirmed or unreviewed. Passing is a static result, not a run.
 Behaviour can still differ at runtime, for example ids, or fields Graph fills differently.
 
-## Result, 15.11.2026
+## Result, 21 December 2026
 
-**35 of 45 projects pass** (1 excluded: a syntax error in its own repository). The first run gave 10
+**34 of 45 projects pass** (one excluded for a syntax error). The updated check flags imports absent
+from both libraries. This caught `from exchangelib import Item` in greeves89/AI-Employee. The
+remote-email-filtering project uses `parts` on Exchange folders. The earlier review mistook these
+for pathlib calls. Mail folders now implement the property.
+
+The first run gave 10
 (see below), the cheap fixes 21, item.headers, received_by and CalendarItem.uid, sensitivity 25, the
 folder queries (SingleFolderQuerySet, find_folders(), FolderCollection.resolve()), CalendarItem.resources
 and the id objects 27. ExtendedProperty (Item.register()) works since 15.11 and added none: each of
 its 8 projects has other gaps too. The threading fields (in_reply_to, references, conversation_topic,
 unique_body, webLink), the events' is_response_requested and is_online_meeting, rooms (Graph /places),
 root.get_folder() and the GlobalObjectId filter (through iCalUId) brought 34. Tasks (Microsoft To Do),
-`resolve_names`, `expand_dl`, inbox rules and `sync_items` / `sync_hierarchy` brought 35, with
-azizmazrou/ews-mcp:
+`resolve_names`, `expand_dl`, inbox rules and `sync_items` / `sync_hierarchy` brought the November
+count to 35. The following projects pass the revised check.
 andylu1988/UniversalEmailCleaner, aws-samples/sample-smart-email-solution, azizmazrou/ews-mcp,
 baszoetekouw/SurfChange (rooms not checked live: Graph /places does not show the test tenant's room
 list), bennoloeffler/kim-hosting-test,
@@ -62,7 +67,7 @@ magenta-aps/osdatascanner, telekom-security/officerscript, vwt-digital/ews-mail-
 DarrenRobinson500/riscentric, dimonb/calendar-sync, DusanPaal/ar_account_items_updater,
 DusanPaal/ar_overdue_report, DusanPaal/email_attachments_downloader, DusanPaal/gl_bonus_reconciler,
 edissyum/opencaptureformem, elastic/connectors, elastic/enterprise-search-microsoft-outlook-connector,
-greeves89/AI-Employee, Iddorot/Scripts, indico/newdle, lanwench/PKExchange, Method-B-Ltd/snippets,
+Iddorot/Scripts, indico/newdle, lanwench/PKExchange, Method-B-Ltd/snippets,
 Moriz82/outlook-mcp, nirvana-devai/landing_nirvana, pandorafms/pandorafms, plabautvix/REPOAUTOMATION,
 robocorp/rpaframework, TheDataJanit0r/scrapping_open_positions, TigerODM/TigerODM, UCL-ARC/rred-reports,
 vwt-digital-solutions/fin-basware-int.
@@ -76,7 +81,7 @@ exchangelib exception names with their bases, exchangelib's folder classes for `
 messages and 72 events, headers and received_by for 30 messages, uid and sensitivity for 72 events
 and occurrences.
 
-What stops the other 10 now: each needs what Graph does not have.
+Besides the `Item` import above, the other ten projects have the following gaps.
 
 | Project | Gap |
 | --- | --- |

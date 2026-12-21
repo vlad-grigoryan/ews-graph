@@ -270,6 +270,10 @@
     }
   },
   "bohemtucsok/homeassistant-exchange-calendar": {
+    "attribute:exchangelib.account.Protocol": {
+      "verdict": "other-path",
+      "why": "protocol replacement only in the EWS client certificate branch"
+    },
     "attribute:exchangelib.winzone.MS_TIMEZONE_TO_IANA_MAP.setdefault": {
       "verdict": "confirmed",
       "why": "the import fails: ewsgraph has no such module or name under this path"
@@ -306,6 +310,10 @@
     }
   },
   "demisto/content": {
+    "attribute:exchangelib.protocol.CachingProtocol": {
+      "verdict": "confirmed",
+      "why": "cleanup reads the internal EWS protocol cache"
+    },
     "import:exchangelib.credentials.BaseCredentials": {
       "verdict": "confirmed",
       "why": "the import fails: ewsgraph has no such module or name under this path"
@@ -444,10 +452,6 @@
       "verdict": "false",
       "why": "its own Message type (IMAP uid)"
     },
-    "attribute:parts": {
-      "verdict": "false",
-      "why": "pathlib parts"
-    },
     "attribute:in_reply_to": {
       "verdict": "confirmed",
       "why": "Message.in_reply_to: not read yet"
@@ -456,7 +460,7 @@
   "greeves89/AI-Employee": {
     "import:exchangelib.Item": {
       "verdict": "confirmed",
-      "why": "the import fails: ewsgraph has no such module or name under this path"
+      "why": "Item is absent from the top level of both exchangelib 5.6.1 and ewsgraph"
     }
   },
   "Hanybadawy80/Ansible": {
@@ -718,6 +722,10 @@
     }
   },
   "UCL-MIRSG/azure-mail": {
+    "attribute:exchangelib.properties.Member": {
+      "verdict": "confirmed",
+      "why": "constructs personal distribution list members"
+    },
     "attribute:register": {
       "verdict": "false",
       "why": "atexit.register / a decorator, not exchangelib's"

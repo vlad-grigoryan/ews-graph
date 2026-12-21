@@ -306,18 +306,24 @@ class BaseFolder:
         return self._parent
 
     @property
+    def parts(self) -> list[BaseFolder]:
+        """Folder objects from Graph's message folder root to this folder, inclusive."""
+        parts = []
+        folder: BaseFolder | None = self
+        while folder is not None:
+            parts.append(folder)
+            folder = folder.parent
+        parts.reverse()
+        return parts
+
+    @property
     def absolute(self) -> str:
         """exchangelib's path of the folder: ``/root/Top of Information Store/Inbox/Sub``.
 
         exchangelib's root (named "root") lies one level above msgfolderroot; Graph does not expose it,
         so the path starts with "/root" here as in exchangelib. Looks up each parent once (no request
         for folders that come from walk(), glob() or children)."""
-        names = []
-        folder: BaseFolder | None = self
-        while folder is not None:
-            names.append(folder.name)
-            folder = folder.parent
-        return "/root" + "".join(f"/{name}" for name in reversed(names))
+        return "/root" + "".join(f"/{folder.name}" for folder in self.parts)
 
     def _find_parent(self):
         if self._is_msg_folder_root() or not self._addressable:

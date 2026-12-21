@@ -15,6 +15,9 @@ from pathlib import Path
 from typing import Any
 
 MISSING = object()
+UNKNOWN_NAME = (
+    "Missing from ewsgraph and the installed exchangelib. Check the project's pinned version and import path."
+)
 QUERY_METHODS = {"filter", "exclude", "get", "order_by", "only", "values", "values_list"}
 FIELD_ARG_METHODS = {"order_by", "only", "values", "values_list"}
 NOT_FIELDS = {"flat", "account", "folder", "id", "changekey"}
@@ -433,12 +436,11 @@ class Checker:
     ) -> None:
         x_obj, g_obj = self.resolve(dotted)
         where = f"{rel}:{line}"
-        if x_obj is None:
-            return  # exchangelib lacks it too (``from exchangelib import Item``): it fails the same way
         if g_obj is MISSING:
             module = dotted.rsplit(".", 1)[0]
             problem = "module missing" if self.ews.module(module) is None else "name missing"
-            add(matches, Match("import", dotted, problem), where)
+            detail = UNKNOWN_NAME if x_obj is None else None
+            add(matches, Match("import", dotted, problem, detail=detail), where)
         elif refused(g_obj) and any(  # called: isinstance(), type hints and subclassing work
             isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == local
             for n in ast.walk(tree)
@@ -451,13 +453,23 @@ class Checker:
         base = node.value
         if isinstance(base, ast.Name) and base.id in ("self", "cls"):
             return
-        if isinstance(base, ast.Name) and base.id in bound:
-            dotted = f"{bound[base.id]}.{node.attr}"
+        owner = bound.get(base.id) if isinstance(base, ast.Name) else None
+        if isinstance(base, ast.Attribute) and isinstance(base.value, ast.Name) and base.value.id in bound:
+            module = f"{bound[base.value.id]}.{base.attr}"
+            if inspect.ismodule(self.resolve(module)[0]):
+                owner = module
+        if owner:
+            if isinstance(node.ctx, ast.Store):
+                return  # Assigning a module attribute does not require a pre-existing export.
+            dotted = f"{owner}.{node.attr}"
             x_obj, g_obj = self.resolve(dotted)
-            if x_obj is None:
-                return  # not exchangelib's either
+            # A module may have lost an export since the project's pinned version.
+            # Missing class attributes can instead be assigned at runtime.
+            if x_obj is None and not inspect.ismodule(self.resolve(owner)[0]):
+                return
             if g_obj is MISSING:
-                add(matches, Match("attribute", dotted, "missing"), where)
+                detail = UNKNOWN_NAME if x_obj is None else None
+                add(matches, Match("attribute", dotted, "missing", detail=detail), where)
             elif refused(g_obj):
                 add(matches, Match("attribute", dotted, "refused"), where)
             return

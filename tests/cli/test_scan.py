@@ -40,3 +40,42 @@ def test_inconclusive(tmp_path, source):
 
 def test_invalid_target(tmp_path):
     assert main(["scan", str(tmp_path / "missing")]) == 2
+
+
+def test_legacy_imports_absent_from_both_libraries(tmp_path, capsys):
+    pytest.importorskip("exchangelib")
+    path = tmp_path / "legacy.py"
+    path.write_text(
+        "from exchangelib import ServiceAccount as SA\n"
+        "import exchangelib as ex\n"
+        "ex.ServiceAccount()\n"
+        "from exchangelib.credentials import ServiceAccount\n"
+        "from exchangelib import NoSuchName\n"
+        "ex.credentials.ServiceAccount()\n"
+        "from exchangelib import Account\n"
+        "Account.dynamic_attribute = 1\n"
+        "ex.credentials.DEFAULT_TIMEZONE = None\n"
+    )
+    assert main(["scan", str(path), "--json"]) == 1
+    findings = json.loads(capsys.readouterr().out)["findings"]
+    assert {(f["kind"], f["name"], *f["where"]) for f in findings} == {
+        ("import", "exchangelib.ServiceAccount", "legacy.py:1"),
+        ("attribute", "exchangelib.ServiceAccount", "legacy.py:3"),
+        ("import", "exchangelib.credentials.ServiceAccount", "legacy.py:4"),
+        ("import", "exchangelib.NoSuchName", "legacy.py:5"),
+        ("attribute", "exchangelib.credentials.ServiceAccount", "legacy.py:6"),
+    }
+    assert all("installed exchangelib" in f["detail"] for f in findings)
+
+
+def test_folder_and_pathlib_parts(tmp_path, capsys):
+    pytest.importorskip("exchangelib")
+    path = tmp_path / "folders.py"
+    path.write_text(
+        "from pathlib import Path\n"
+        "from exchangelib import Account\n"
+        "def names(account):\n"
+        "    return account.msg_folder_root.parts, Path('a/b').parts\n"
+    )
+    assert main(["scan", str(path), "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["findings"] == []
