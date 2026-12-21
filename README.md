@@ -77,7 +77,7 @@ jobs:
           fail-on-findings: "false"
 ```
 
-The action installs ewsgraph 0.2.1 and exchangelib 5.6.1 from PyPI into a temporary
+The action installs ewsgraph 0.2.2 and exchangelib 5.6.1 from PyPI into a temporary
 virtual environment. It writes counts to the job summary. Output `exit-code` is
 the scanner status. Output `report` is a runner-local JSON path that may include
 filenames. The action uploads nothing. Status 1 fails the job only in strict mode,
