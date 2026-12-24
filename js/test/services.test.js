@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const { ews: e, start, all, failure } = require('./helpers');
 
 const { WellKnownFolderName: W, ItemSchema } = e;
+// For free/busy the library sends the dates alone, as the machine's own clock has them.
 const window = (from, to) => new e.TimeWindow(new e.DateTime(from), new e.DateTime(to));
 const busy = (from, to, more) => ({ status: 'busy', start: { dateTime: `${from}.0000000`, timeZone: 'UTC' }, end: { dateTime: `${to}.0000000`, timeZone: 'UTC' }, ...more });
 const HOURS = { daysOfWeek: ['monday', 'tuesday', 'wednesday', 'thursday', 'friday'], startTime: '09:00:00.0000000', endTime: '18:00:00.0000000', timeZone: { name: 'W. Europe Standard Time' } };
@@ -11,7 +12,7 @@ const HOURS = { daysOfWeek: ['monday', 'tuesday', 'wednesday', 'thursday', 'frid
 test('GetUserAvailability: events, merged view, working hours, and an address nobody has', async () => {
   const { graph, service } = start({ zone: 'Caucasus Standard Time' });
   graph.schedules['a@x.com'] = { availabilityView: '0020', scheduleItems: [busy('2026-12-24T06:00:00', '2026-12-24T07:00:00', { subject: 'A & B', location: 'Room', isMeeting: true })], workingHours: HOURS };
-  const result = await service.GetUserAvailability([new e.AttendeeInfo('a@x.com'), new e.AttendeeInfo('no@x.com')], window('2026-12-24T00:00:00+04:00', '2026-12-25T00:00:00+04:00'), e.AvailabilityData.FreeBusy);
+  const result = await service.GetUserAvailability([new e.AttendeeInfo('a@x.com'), new e.AttendeeInfo('no@x.com')], window('2026-12-24T00:00:00', '2026-12-25T00:00:00'), e.AvailabilityData.FreeBusy);
   const [one, none] = result.AttendeesAvailability.Responses;
   assert.equal(none.Result, e.ServiceResult.Error);
   assert.equal(e.ServiceError[none.ErrorCode], 'ErrorMailRecipientNotFound');
@@ -28,7 +29,7 @@ test('GetUserAvailability asks for twenty people at a time', async () => {
   const { graph, service } = start();
   const people = Array.from({ length: 45 }, (_, n) => `p${n}@x.com`);
   for (const p of people) graph.schedules[p] = { availabilityView: '0', scheduleItems: [] };
-  const result = await service.GetUserAvailability(people.map((p) => new e.AttendeeInfo(p)), window('2026-12-24T00:00:00Z', '2026-12-25T00:00:00Z'), e.AvailabilityData.FreeBusy);
+  const result = await service.GetUserAvailability(people.map((p) => new e.AttendeeInfo(p)), window('2026-12-24T00:00:00', '2026-12-25T00:00:00'), e.AvailabilityData.FreeBusy);
   assert.equal(result.AttendeesAvailability.Count, 45);
   assert.deepEqual(graph.calls('POST', /getSchedule$/).map((r) => r.body.schedules.length).sort(), [20, 20, 5]);
 });
@@ -37,7 +38,7 @@ test('GetUserAvailability suggests times when everybody is free', async () => {
   const { graph, service } = start();
   graph.schedules['a@x.com'] = { availabilityView: '', scheduleItems: [busy('2026-12-24T08:00:00', '2026-12-24T12:00:00')], workingHours: { ...HOURS, timeZone: { name: 'UTC' } } };
   graph.schedules['b@x.com'] = { availabilityView: '', scheduleItems: [busy('2026-12-24T12:00:00', '2026-12-24T14:00:00')] };
-  const result = await service.GetUserAvailability([new e.AttendeeInfo('a@x.com'), new e.AttendeeInfo('b@x.com')], window('2026-12-24T00:00:00Z', '2026-12-25T00:00:00Z'), e.AvailabilityData.FreeBusyAndSuggestions);
+  const result = await service.GetUserAvailability([new e.AttendeeInfo('a@x.com'), new e.AttendeeInfo('b@x.com')], window('2026-12-24T00:00:00', '2026-12-25T00:00:00'), e.AvailabilityData.FreeBusyAndSuggestions);
   const [day] = result.Suggestions;
   const best = day.TimeSuggestions.filter((s) => s.Quality === e.SuggestionQuality.Excellent).map((s) => s.MeetingTime.ToISOString().slice(11, 16));
   assert.deepEqual(best, ['14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00']);
@@ -88,6 +89,8 @@ test('GetServerTimeZones: all of them, or some, with their clock changes', async
   const every = await service.GetServerTimeZones();
   assert.ok(every.length > 130);
   assert.ok(every.some((z) => z.Id === 'W. Europe Standard Time'));
+  const [rule] = every.find((z) => z.Id === 'Eastern Standard Time')._adjustmentRules;
+  assert.deepEqual([rule.DaylightTransitionStart, rule.DaylightTransitionEnd].map((t) => [t.Month, Number(t.Week), t.TimeOfDay.Hour]), [[3, 2, 2], [11, 1, 2]]);
   const { GetServerTimeZonesRequest } = require('ews-javascript-api/js/Core/Requests/GetServerTimeZonesRequest');
   const request = new GetServerTimeZonesRequest(service);
   request.Ids = ['W. Europe Standard Time', 'Nowhere'];

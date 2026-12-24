@@ -47,6 +47,9 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm ci
       - run: npm test
+      - run: npm test
+        env:
+          TZ: America/New_York
       - run: npm run types
   scanner-action:
     runs-on: ubuntu-latest

@@ -419,7 +419,7 @@ test('tasks repeat and have files, small and large', async () => {
   const { graph, service } = start();
   const t = new ews.Task(service);
   t.Subject = 'Report';
-  t.Recurrence = new ews.Recurrence.WeeklyPattern(new ews.DateTime('2026-12-28T00:00:00Z'), 2, [ews.DayOfTheWeek.Monday]);
+  t.Recurrence = new ews.Recurrence.WeeklyPattern(new ews.DateTime('2026-12-28T00:00:00'), 2, [ews.DayOfTheWeek.Monday]);
   t.Attachments.AddFileAttachment('a.txt', Buffer.from('hello').toString('base64'));
   const large = Buffer.alloc(5000000, 7);
   t.Attachments.AddFileAttachment('b.bin', large.toString('base64'));

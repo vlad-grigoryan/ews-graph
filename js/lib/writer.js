@@ -14,6 +14,11 @@ const { SearchFolder } = require('ews-javascript-api/js/Core/ServiceObjects/Fold
 const { FolderIdCollection } = require('ews-javascript-api/js/ComplexProperties/FolderIdCollection');
 const { SearchFolderTraversal } = require('ews-javascript-api/js/Enumerations/SearchFolderTraversal');
 const { XmlNamespace } = require('ews-javascript-api/js/Enumerations/XmlNamespace');
+const { TimeZoneInfo } = require('ews-javascript-api/js/TimeZoneInfo');
+const { DateTime } = require('ews-javascript-api/js/DateTime');
+const { EwsUtilities } = require('ews-javascript-api/js/Core/EwsUtilities');
+const { TimeZoneDefinition } = require('ews-javascript-api/js/ComplexProperties/TimeZones/TimeZoneDefinition');
+const { RelativeDayOfMonthTransition } = require('ews-javascript-api/js/ComplexProperties/TimeZones/RelativeDayOfMonthTransition');
 const { ItemCollection } = require('ews-javascript-api/js/ComplexProperties/ItemCollection');
 const { VotingInformation } = require('ews-javascript-api/js/ComplexProperties/VotingInformation');
 const { Contact } = require('ews-javascript-api/js/Core/ServiceObjects/Items/Contact');
@@ -82,6 +87,23 @@ function repair() {
   };
 
   searchFolders(isOurs);
+
+  // The time zones of the server could not be read on a machine west of Greenwich, and their clocks
+  // changed at midnight everywhere.
+  const zone = TimeZoneDefinition.prototype;
+  const { ToTimeZoneInfo } = zone;
+  zone.ToTimeZoneInfo = function toTimeZoneInfo(service, ...rest) {
+    if (service && service[OURS]) this[OURS] = true;
+    return ToTimeZoneInfo.call(this, service, ...rest);
+  };
+  const yearly = RelativeDayOfMonthTransition.prototype;
+  const { CreateTransitionTime } = yearly;
+  yearly.CreateTransitionTime = function createTransitionTime() {
+    if (!this.timeZoneDefinition[OURS]) return CreateTransitionTime.call(this);
+    const { Hours, Minutes, Seconds } = this.TimeOffset;
+    return TimeZoneInfo.TransitionTime.CreateFloatingDateRule(new DateTime(1, 1, 1, Hours, Minutes, Seconds), this.Month,
+      Number(this.WeekIndex) === -1 ? 5 : this.WeekIndex, EwsUtilities.EwsToSystemDayOfWeek(this.DayOfTheWeek));
+  };
 
   // The options of a vote were read one level too high, and came out without names.
   const vote = VotingInformation.prototype;
