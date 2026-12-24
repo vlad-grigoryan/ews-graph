@@ -288,6 +288,8 @@ class FakeGraph {
     }
     if (params.$filter) {
       if (kind === 'events' && /not\(/.test(params.$filter)) refuse(500, 'ErrorInternalServerError');
+      // Documented: of a contact's addresses only "address", only with any and eq.
+      if (kind === 'contacts' && /emailAddresses/.test(params.$filter.replace(/emailAddresses\/any\(a:a\/address eq '(?:[^']|'')*'\)/g, ''))) refuse(400, 'ErrorInvalidUrlQueryFilter');
       if ((kind === 'messages' || kind === 'contacts') && params.$orderby) {
         const first = params.$orderby.split(',').map((o) => o.split(' ')[0]);
         if (!params.$filter.replace(/^\(+/, '').startsWith(first[0])) refuse(400, 'InefficientFilter', 'The restriction or sort order is too complex for this operation.');

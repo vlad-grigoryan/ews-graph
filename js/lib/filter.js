@@ -2,7 +2,7 @@
 // EWS restrictions and sort orders as OData. What Graph cannot decide, or decides differently (letter
 // case, recipients...), is checked here on the rows Graph returns: Graph then gets a wider filter.
 const { EwsError } = require('./errors');
-const { FIELDS } = require('./render');
+const { FIELDS, PHONES, PLACES, PLACE_PARTS } = require('./render');
 const mapi = require('./mapi');
 const { parseDate, iso } = require('./time');
 const { toICalUId } = require('./uid');
@@ -47,11 +47,32 @@ const PATHS = {
     'item:DateTimeCreated': COMMON['item:DateTimeCreated'],
     'item:LastModifiedTime': COMMON['item:LastModifiedTime'],
     'item:Categories': COMMON['item:Categories'],
+    'contacts:EmailAddress': { kind: 'email' },
+    'contacts:EmailAddresses': { kind: 'email' },
   },
   tasks: {},
 };
 delete PATHS.events['item:Body'];
 delete PATHS.events['item:TextBody'];
+
+// Of a contact's addresses Graph compares only the whole address, and does not say which of the three it is.
+const hasEmail = (address) => `emailAddresses/any(a:a/address eq ${quote(address)})`;
+
+const SLOTS = {
+  EmailAddress1: ['emailAddresses', 0, 'address'], EmailAddress2: ['emailAddresses', 1, 'address'], EmailAddress3: ['emailAddresses', 2, 'address'],
+  ImAddress1: ['imAddresses', 0], ImAddress2: ['imAddresses', 1], ImAddress3: ['imAddresses', 2],
+  BusinessPhone: ['businessPhones', 0], BusinessPhone2: ['businessPhones', 1], HomePhone: ['homePhones', 0], HomePhone2: ['homePhones', 1], MobilePhone: ['mobilePhone'],
+};
+
+/** One address, phone or line of a postal address of a contact, as EWS names it: EmailAddress1, HomePhone2... */
+function indexed(uri, index) {
+  const [, list, part] = /^contacts:(EmailAddress|ImAddress|PhoneNumber|PhysicalAddress)(?::(\w+))?$/.exec(uri) || [];
+  if (list === 'PhoneNumber' && PHONES[index]) return { id: PHONES[index], type: 'String' };
+  const steps = list === 'PhysicalAddress' ? PLACES[index] && PLACE_PARTS[part] && [PLACES[index], PLACE_PARTS[part]] : list && SLOTS[index];
+  if (!steps) return null;
+  const value = (row) => steps.reduce((v, step) => (v === undefined || v === null ? undefined : v[step]), row);
+  return { uri, field: { select: [steps[0]], ids: [], value } };
+}
 
 const OPERATORS = {
   IsEqualTo: 'eq', IsNotEqualTo: 'ne', IsGreaterThan: 'gt', IsGreaterThanOrEqualTo: 'ge', IsLessThan: 'lt', IsLessThanOrEqualTo: 'le',
@@ -84,7 +105,8 @@ class Filter {
     const uri = element.children.find((c) => /^(FieldURI|ExtendedFieldURI|IndexedFieldURI)$/.test(c.name));
     if (!uri) throw new EwsError('ErrorInvalidRestriction', 'The search filter names no field.');
     if (uri.name === 'ExtendedFieldURI') return { id: mapi.graphId(uri.attrs), type: uri.attrs.PropertyType };
-    return this.known(uri.attrs.FieldURI);
+    const one = uri.name === 'IndexedFieldURI' && this.kind === 'contacts' && indexed(uri.attrs.FieldURI, uri.attrs.FieldIndex);
+    return one || this.known(uri.attrs.FieldURI);
   }
 
   known(uri) {
@@ -154,7 +176,7 @@ class Filter {
     throw new EwsError('ErrorUnsupportedQueryFilter', `The search filter ${node.name} is not supported.`);
   }
 
-  need(node) { if (!node.children.length || node.get('FieldURI') || node.get('ExtendedFieldURI')) this.needs(this.target(node)); else node.children.forEach((c) => this.need(c)); }
+  need(node) { if (!node.children.length || node.get('FieldURI') || node.get('ExtendedFieldURI') || node.get('IndexedFieldURI')) this.needs(this.target(node)); else node.children.forEach((c) => this.need(c)); }
 
   compare(node, target, operator) {
     const other = node.get('FieldURIOrConstant');
@@ -179,6 +201,7 @@ class Filter {
       return { odata: `${path.path}/any(c:c eq ${quote(raw)})`, exact: true, test };
     }
     if (path.kind === 'body') return { odata: ALL, exact: false, test };
+    if (path.kind === 'email') return { odata: operator === 'eq' && raw ? hasEmail(raw) : ALL, exact: false, test };
     if (path.kind === 'enum' && !/^(eq|ne)$/.test(operator)) {
       const fit = IMPORTANCE.filter((level, n) => compare(n, wanted, operator)).map((level) => `${path.path} eq '${level}'`);
       return fit.length ? { odata: fit.length > 1 ? `(${fit.join(' or ')})` : fit[0], exact: true, test } : { odata: ALL, exact: false, test };
@@ -241,6 +264,7 @@ class Filter {
       return { odata: `(${whole(path.path)} or ${whole(name)})`, exact: alone, test: (row) => { const m = row[path.path.split('/')[0]]; return [m && m.emailAddress && m.emailAddress.address, m && m.emailAddress && m.emailAddress.name].some((v) => v && holds(v, needle, mode, loose)); } };
     }
     if (path.kind === 'body') return { odata: `contains(${path.path},${literal})`, exact: true, test };
+    if (path.kind === 'email') return { odata: mode === 'FullString' ? hasEmail(needle) : ALL, exact: false, test };
     if (path.kind === 'string') return { odata: whole(path.path), exact: alone, test };
     if (path.kind === 'list' && mode === 'FullString') return { odata: `${path.path}/any(c:c eq ${literal})`, exact: loose, test };
     return { odata: ALL, exact: false, test };
@@ -285,7 +309,8 @@ class Filter {
     const orders = this.orders(order);
     let conditions = [];
     if (root && root.odata !== ALL) conditions = root.parts ? root.parts.filter((p) => p.odata !== ALL) : [root];
-    const onGraph = orders.every((o) => o.path && o.path.sort);
+    // Graph does not promise an order together with a search by address: the few contacts are sorted here.
+    const onGraph = orders.every((o) => o.path && o.path.sort) && !conditions.some((c) => c.odata.includes('emailAddresses/any('));
     const params = {};
     let sort = null;
     let head = [];

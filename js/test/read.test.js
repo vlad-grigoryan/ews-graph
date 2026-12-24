@@ -57,6 +57,50 @@ test('FindItems with every kind of filter', async () => {
   assert.deepEqual(await find(both), ['invoice 2']);
 });
 
+test('contacts are found by e-mail address, phone, IM address and place', async () => {
+  const { graph, service } = start();
+  const C = e.ContactSchema;
+  graph.addContact({ displayName: 'Cy', emailAddresses: [{ address: 'Cy@x.com', name: 'Cy' }, { address: "o'cy@y.com" }], mobilePhone: '+45 1', homeAddress: { city: 'Aarhus' } });
+  graph.addContact({ displayName: 'Ann', emailAddresses: [{ address: 'ann@x.com' }, { address: 'cy@x.com' }], imAddresses: ['ann.im'], singleValueExtendedProperties: [{ id: 'String 0x3A21', value: '77' }] });
+  graph.addContact({ displayName: 'Bob' });
+  const names = async (filter, view = new e.ItemView(50)) => (await service.FindItems(W.Contacts, filter, view)).Items.map((i) => i.DisplayName);
+  const asked = () => graph.calls('GET', /contacts$/).at(-1).params.$filter;
+
+  // The address in this very place, whatever its letters; Graph itself narrows the search.
+  assert.deepEqual(await names(new F.IsEqualTo(C.EmailAddress1, 'cy@x.com')), ['Cy']);
+  assert.equal(asked(), "emailAddresses/any(a:a/address eq 'cy@x.com')");
+  assert.deepEqual(await names(new F.IsEqualTo(C.EmailAddress2, 'cy@x.com')), ['Ann']);
+  assert.deepEqual(await names(new F.IsEqualTo(C.EmailAddress3, 'cy@x.com')), []);
+  assert.deepEqual(await names(new F.IsEqualTo(C.EmailAddress2, "o'cy@y.com")), ['Cy']);
+  const any = new F.SearchFilterCollection(e.LogicalOperator.Or, [C.EmailAddress1, C.EmailAddress2, C.EmailAddress3].map((field) => new F.IsEqualTo(field, 'cy@x.com')));
+  assert.deepEqual((await names(any)).sort(), ['Ann', 'Cy']);
+  assert.match(asked(), /^\(emailAddresses/);
+  assert.deepEqual(await names(new F.ContainsSubstring(C.EmailAddress1, 'CY@X.com', e.ContainmentMode.FullString, e.ComparisonMode.IgnoreCase)), ['Cy']);
+  assert.deepEqual(await names(new F.ContainsSubstring(C.EmailAddress1, 'cy@x.com', e.ContainmentMode.FullString, e.ComparisonMode.Exact)), []);
+
+  // What Graph cannot decide is checked here.
+  assert.deepEqual((await names(new F.ContainsSubstring(C.EmailAddress1, '@x.com'))).sort(), ['Ann', 'Cy']);
+  assert.equal(asked(), undefined);
+  assert.deepEqual((await names(new F.IsNotEqualTo(C.EmailAddress1, 'cy@x.com'))).sort(), ['Ann', 'Bob']);
+  assert.deepEqual((await names(new F.Not(new F.IsEqualTo(C.EmailAddress1, 'cy@x.com')))).sort(), ['Ann', 'Bob']);
+  assert.deepEqual((await names(new F.Exists(C.EmailAddress1))).sort(), ['Ann', 'Cy']);
+  const both = new F.SearchFilterCollection(e.LogicalOperator.And, [new F.IsEqualTo(C.EmailAddress1, 'cy@x.com'), new F.IsEqualTo(C.DisplayName, 'Ann')]);
+  assert.deepEqual(await names(both), []);
+
+  assert.deepEqual(await names(new F.IsEqualTo(C.MobilePhone, '+45 1')), ['Cy']);
+  assert.deepEqual(await names(new F.IsEqualTo(C.Pager, '77')), ['Ann']);
+  assert.deepEqual(await names(new F.IsEqualTo(C.ImAddress1, 'ann.im')), ['Ann']);
+  assert.deepEqual(await names(new F.IsEqualTo(C.HomeAddressCity, 'aarhus')), ['Cy']);
+
+  const view = new e.ItemView(50);
+  view.OrderBy.Add(C.DisplayName, e.SortDirection.Ascending);
+  assert.deepEqual(await names(any, view), ['Ann', 'Cy']);
+  assert.equal(graph.calls('GET', /contacts$/).at(-1).params.$orderby, undefined);
+  const byAddress = new e.ItemView(50);
+  byAddress.OrderBy.Add(C.EmailAddress1, e.SortDirection.Descending);
+  assert.deepEqual(await names(new F.Exists(C.EmailAddress1), byAddress), ['Cy', 'Ann']);
+});
+
 test('a filter with an order Graph refuses: the sorted field goes first, or the rows are sorted here', async () => {
   const { graph, service } = start();
   graph.addMessage({ subject: 'x b', isRead: false, from: who('b@x.com') });

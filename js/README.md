@@ -55,7 +55,7 @@ Microsoft Graph, and answer in the form the library reads. Nothing is sent to an
 | Messages | `Save`, `Update`, `Send`, `SendAndSaveCopy`, `Reply`, `Forward`, `CreateReply`, `CreateForward`, `Move`, `Copy`, `Delete`; flags, reminders, reading votes and meeting requests |
 | Attachments | files of any size and inline pictures; `GetAttachments`, `Remove`, `Clear`; reading attached items; files on tasks |
 | Calendar | appointments, all-day events, recurring series with changed and deleted occurrences, `BindToOccurrence`, `BindToRecurringMaster`; `Accept`, `AcceptTentatively`, `Decline`, `CancelMeeting`, `CreateReply`, `CreateForward`; `Move` and `Copy` between calendars; conflicting and adjacent meetings; iCalendar in `MimeContent` |
-| Contacts | create, read, update, delete, search, `Move`, `Copy`; every phone, `FileAsMapping`, `SetContactPicture`; vCard in `MimeContent`; `ContactGroup` with its members |
+| Contacts | create, read, update, delete, search (by e-mail address, phone and postal address too), `Move`, `Copy`; every phone, `FileAsMapping`, `SetContactPicture`; vCard in `MimeContent`; `ContactGroup` with its members |
 | Tasks | create, read, update, delete, search, `Move`, `Copy`, recurrence (they are Microsoft To Do's) |
 | Folders | `Bind`, `FindFolders`, `Save`, `Update`, `Move`, `Copy`, `Empty`, `Delete`, `MarkAllItemsAsRead`; `SearchFolder`; `Permissions` of calendars; extended properties of mail and contact folders |
 | Rules and delegates | `GetInboxRules`, `UpdateInboxRules`; `GetDelegates`, `AddDelegates`, `UpdateDelegates`, `RemoveDelegates` for the calendar |
