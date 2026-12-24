@@ -30,6 +30,10 @@ pip install ewsgraph
 
 Python 3.10 to 3.13. Dependencies: httpx, msal, tzlocal.
 
+For Node.js there is [ewsgraph on npm](https://www.npmjs.com/package/ewsgraph): the same idea for code
+written with `ews-javascript-api`. Install it with `npm install ewsgraph`, see
+[its README](https://github.com/vlad-grigoryan/ews-graph/blob/main/js/README.md). It has not been run on a live tenant yet.
+
 ## Check a project before migration
 
 [Try the scanner demo and installation guide](https://sdsoftware.io/ewsgraph/scanner/).
