@@ -2,6 +2,8 @@
 const ews = require('..');
 const { FakeGraph } = require('./fake-graph');
 
+require('../lib/license').state.checked = true; // no test may depend on the machine's license file
+
 const token = (claims) => `h.${Buffer.from(JSON.stringify(claims)).toString('base64url')}.s`;
 const USER = token({ scp: 'Mail.ReadWrite', exp: 4000000000 });
 const APP = token({ roles: ['Mail.ReadWrite'], exp: 4000000000 });

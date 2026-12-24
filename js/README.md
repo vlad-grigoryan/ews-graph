@@ -146,6 +146,24 @@ ewsgraph is source-available, not open source: it is licensed under the PolyForm
 organizations, and for developing, testing and distributing such a project. Business use outside those
 purposes needs a commercial license: https://sdsoftware.io/ewsgraph/. Copyright SD Software LLC.
 
+The library never stops for lack of a license: it works the same and gives one `LicenseWarning` per
+process, which says what to do.
+
+```
+npx ewsgraph activate --personal             # personal, noncommercial or open-source-project use: no key, no request
+npx ewsgraph activate KEY --tenant TENANT    # a bought key, for the tenant your program signs in to
+npx ewsgraph activate --status               # what is recorded
+npx ewsgraph activate --deactivate           # free the activation for another tenant or machine
+```
+
+The record lives in the user's config folder, or where `EWSGRAPH_LICENSE_FILE` points (a container can
+mount it). The Python package reads the same record. What reaches Polar (the merchant of record that
+sells the license): at activation and every 30 days after, the key (and, if your license counts
+activations, the tenant you give to `ewsgraph activate` and the activation id); with each request, what
+any HTTPS request carries, such as your IP address. Nothing about mailboxes, messages or people. If you
+gave the service your own `fetch`, the check uses it too. To silence the warning in Node.js 20.11 or
+newer: `node --disable-warning=EWSGRAPH_LICENSE`.
+
 `ews-javascript-api` is by Gautam Singh, under the MIT license, see `NOTICE`. ewsgraph is not affiliated
 with or endorsed by Microsoft or the ews-javascript-api project. Microsoft, Exchange and Microsoft Graph
 are trademarks of Microsoft Corporation; they name the services ewsgraph works with.

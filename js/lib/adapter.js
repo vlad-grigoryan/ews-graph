@@ -22,6 +22,7 @@ const rules = require('./rules');
 const delegates = require('./delegates');
 const conversations = require('./conversations');
 const configurations = require('./configurations');
+const license = require('./license');
 
 const HANDLERS = {
   FindItem: find.findItem, GetItem: find.getItem, FindFolder: find.findFolder, GetFolder: find.getFolder,
@@ -120,8 +121,9 @@ class GraphAdapter {
     const header = envelopeElement.get('Header');
     const op = envelopeElement.get('Body').children[0];
     const name = op.name.replace(/Request$/, '');
-    const { roles, scp, idtyp } = claims(await token());
+    const { roles, scp, idtyp, tid } = claims(await token());
     const credentials = this.service.Credentials;
+    license.check([tid, credentials instanceof GraphCredentials && credentials.signIn.tenantId], { fetch: this.settings.fetch });
     const context = new Context({
       graph, known, header, service: this.service, settings: this.settings,
       mailbox: impersonated(header) || (credentials && credentials.mailbox) || this.settings.mailbox || null,
