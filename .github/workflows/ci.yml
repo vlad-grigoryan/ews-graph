@@ -32,6 +32,22 @@ jobs:
           /tmp/wheel-env/bin/pip install dist/*.whl
           cd /tmp && /tmp/wheel-env/bin/python -c "import ewsgraph, importlib.metadata as m; assert m.version('ewsgraph') == ewsgraph.__version__; from ewsgraph.items import Message; assert Message.default_select()"
           /tmp/wheel-env/bin/ewsgraph --help
+  npm:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["18.17", "20", "22", "24"]
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm test
+      - run: npm run types
   scanner-action:
     runs-on: ubuntu-latest
     permissions:

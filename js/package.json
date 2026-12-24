@@ -1,0 +1,19 @@
+{
+  "name": "ewsgraph",
+  "version": "0.1.0",
+  "description": "Drop-in replacement for ews-javascript-api on Microsoft Graph: keep your EWS code after Exchange Web Services shuts down in Exchange Online.",
+  "keywords": ["ews", "exchange", "exchange-web-services", "ews-javascript-api", "microsoft-graph", "office365", "outlook", "calendar", "email", "migration"],
+  "homepage": "https://sdsoftware.io/ewsgraph/",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "author": "SD Software LLC",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts", "lib", "README.md", "LICENSE.md", "LICENSE-EXCEPTION.md", "NOTICE"],
+  "engines": { "node": ">=18.17" },
+  "scripts": { "test": "node --test test/*.test.js", "types": "tsc -p test/types" },
+  "dependencies": {
+    "@azure/msal-node": "^2.6.5",
+    "ews-javascript-api": "0.15.3"
+  },
+  "devDependencies": { "@types/node": "^20.0.0", "typescript": "^5.0.0" }
+}
