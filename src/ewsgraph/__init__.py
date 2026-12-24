@@ -72,7 +72,7 @@ from .settings import OofSettings
 from .transport import FailFast, FaultTolerance
 from .version import Build, Version
 
-__version__ = "0.2.2"
+__version__ = "0.2.3"
 
 # Library logging stays silent unless the application configures logging.
 _logging.getLogger(__name__).addHandler(_logging.NullHandler())

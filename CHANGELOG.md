@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 (24 December 2026)
+
+- The README and the PyPI page now point to the Node.js package, ewsgraph on npm. The code has not
+  changed since 0.2.2.
+
 ## 0.2.2 (21 December 2026)
 
 - Reduced scanner false positives for unrelated email addresses and IMAP or COM clients.

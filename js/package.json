@@ -1,6 +1,6 @@
 {
   "name": "ewsgraph",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Drop-in replacement for ews-javascript-api on Microsoft Graph: keep your EWS code after Exchange Web Services shuts down in Exchange Online.",
   "keywords": ["ews", "exchange", "exchange-web-services", "ews-javascript-api", "microsoft-graph", "office365", "outlook", "calendar", "email", "migration"],
   "homepage": "https://sdsoftware.io/ewsgraph/",

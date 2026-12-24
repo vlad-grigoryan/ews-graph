@@ -35,6 +35,10 @@ npm install ewsgraph
 Node.js 18.17 or newer, `require` and `import`, TypeScript types included (with `skipLibCheck`, which
 the types of `ews-javascript-api` need).
 
+For Python there is [ewsgraph on PyPI](https://pypi.org/project/ewsgraph/): the same idea for code
+written with `exchangelib`. Install it with `pip install ewsgraph`, see
+[its README](https://github.com/vlad-grigoryan/ews-graph#readme).
+
 ## How it works
 
 ewsgraph installs `ews-javascript-api` 0.15.3 and gives you all of its classes. Only `ExchangeService`
